@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nationalian Midterm Quiz</title>
+<meta name="claude:search" content="A multiple-choice quiz for a National University Nationalian culture midterm. Questions and answer choices are shuffled on every reload. Covers core values, GAINs, hymn, logo, Bulldog, the organizational chart, Dynamic Filipinism and the Founder Mariano Jhocson. Keyboard shortcuts: A-D or 1-4 to answer, Enter for next.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2240;--mu:#5a6285;--bd:#dfe3f0;--pri:#1f3fae;--gold:#e8b923;--ok:#0f7a4d;--okb:#dff5e9;--no:#b3261e;--nob:#fde4e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10142a;--card:#1a2040;--tx:#eef0fa;--mu:#a3abd0;--bd:#2c3562;--pri:#8fa8ff;--ok:#5fd6a0;--okb:#123a2a;--no:#ff8f86;--nob:#4a1c1a}}
+:root[data-theme="dark"]{--bg:#10142a;--card:#1a2040;--tx:#eef0fa;--mu:#a3abd0;--bd:#2c3562;--pri:#8fa8ff;--ok:#5fd6a0;--okb:#123a2a;--no:#ff8f86;--nob:#4a1c1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:720px;margin:auto;padding:16px 16px 40px}
+h1{font-size:21px;margin:0 0 2px}.sub{color:var(--mu);font-size:14px;margin:0 0 12px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .2s}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:14px}
+.tag{display:inline-block;background:var(--pri);color:var(--bg);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:10px 0}
+.q h2{font-size:19px;margin:0 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:11px 12px;margin:8px 0;font:inherit;cursor:pointer}
+.opt kbd{flex:none;min-width:26px;height:26px;border-radius:7px;background:var(--bd);display:inline-flex;align-items:center;justify-content:center;font:700 13px system-ui}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no)}
+.fb{margin:8px 0 0;font-weight:700;min-height:22px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.go,.sec{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.go{background:var(--pri);color:var(--bg)}.go[disabled]{opacity:.4;cursor:default}
+.sec{background:var(--bd);color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.keys{color:var(--mu);font-size:13px;margin-top:14px;line-height:1.9}
+.keys kbd{background:var(--bd);border-radius:5px;padding:1px 6px;font:600 12px system-ui;color:var(--tx)}
+.big{font-size:44px;font-weight:800;color:var(--pri);margin:4px 0}
+.miss{border-left:4px solid var(--no);padding:6px 10px;margin:8px 0;background:var(--card);border-radius:8px;font-size:15px}
+.miss b{color:var(--ok)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Nationalian Midterm Quiz</h1>
+<p class="sub">Questions and choices reshuffle on every reload.</p>
+<div id="play">
+<div class="meta"><span id="cnt"></span><span id="sc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="q"><span class="tag" id="cat"></span><h2 id="qt"></h2><div id="opts"></div><div class="fb" id="fb"></div></div>
+<div class="row"><button class="go" id="nx" disabled>Next (Enter)</button><button class="sec" id="rs">Restart (R)</button></div>
+</div>
+<div id="end" class="hide">
+<div class="q"><div class="meta">Final score</div><div class="big" id="fs"></div><div id="fm"></div></div>
+<div id="ms"></div>
+<div class="row"><button class="go" id="rt">New shuffle (R or Enter)</button></div>
+</div>
+<div class="keys"><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> / <kbd>Space</kbd> / <kbd>→</kbd> next · <kbd>R</kbd> restart</div>
+</main>
+<script>
+// [category, question, correct, [3 wrong]]
+var B=[
+["Vision","The NU vision says NU is committed to…","Nation building",["Profit growth","Sports excellence","Religious formation"]],
+["Vision","NU’s vision says it wants to be recognized…","Internationally in education and research",["Locally in sports","Only in Manila","In business only"]],
+["Mission","The mission says education should be relevant, innovative and…","Accessible",["Exclusive","Expensive","Optional"]],
+["Mission","The mission is guided by core values and the cultural heritage of…","Dynamic Filipinism",["Bayanihan","Colegio Filipino","Mercantilism"]],
+["Core values","Which is NOT one of the 5 core values?","Leadership",["Integrity","Compassion","Resilience"]],
+["Core values","“Doing right even when there is a chance to do otherwise” is…","Integrity",["Compassion","Patriotism","Innovation"]],
+["Core values","Feeling what others feel and treating them with care is…","Compassion",["Resilience","Integrity","Innovation"]],
+["Core values","Creative change for constant improvement, always related to learning, is…","Innovation",["Resilience","Patriotism","Integrity"]],
+["Core values","“Spring back into action” after trials describes…","Resilience",["Compassion","Innovation","Patriotism"]],
+["Core values","Undying, devoted love for country is…","Patriotism",["Integrity","Compassion","Resilience"]],
+["GAINs","How many Graduate Attributes Intended for Nationalians (GAINs) are there?","8",["5","6","10"]],
+["GAINs","Which GAIN is built through group projects and student org leadership roles?","Leadership and Teamwork",["Effective Communication","Technological Literacy","Whole Person Character"]],
+["GAINs","Which GAIN includes integrity, compassion and resilience?","Whole Person Character",["Responsible Citizenship","Life and Career Skills","Academic Competence"]],
+["GAINs","Community service and ethics courses build…","Responsible Citizenship",["Technological Literacy","Effective Communication","Critical Thinking"]],
+["GAINs","Digital literacy courses and ed-tech foster…","Technological Literacy",["Effective Communication","Whole Person Character","Leadership"]],
+["GAINs","Presentations, discussions and public speaking develop…","Effective Communication",["Responsible Citizenship","Leadership and Teamwork","Technological Literacy"]],
+["Hymn","In the NU Hymn, “I shall wave thee gold and blue” shows…","Pride in the school colors",["Fear of rivals","A call to war","A farewell"]],
+["Hymn","“I shall defend thy good name” reflects a commitment to…","Protect the honor and reputation of the alma mater",["Win every game","Leave the school","Raise tuition"]],
+["Hymn","The NU Hymn’s overall theme is a…","Heartfelt pledge to uphold NU’s values",["Call to protest","Prayer for rain","Tribute to the Founder only"]],
+["Logo","Until 2008 the NU logo carried a woman who symbolizes…","The Mother Country (Philippines)",["The Founder’s wife","Lady Justice","The Virgin Mary"]],
+["Logo","The 2009 logo came with the partnership with the…","Sy family",["Ocampo family","Jhocson family","Ayala family"]],
+["Logo","Royal blue symbolizes…","Royalty",["Intellect","Success","Nationalism"]],
+["Logo","Yellow gold symbolizes…","Intellect and success",["Royalty","Peace","Courage"]],
+["Logo","In 2017 the logo became a shield like the nation’s coat of arms and the Mother Country was…","Omitted",["Enlarged","Moved to the top","Made gold"]],
+["Logo","The original seal woodcarving was a gift from Crispulo to Mariano in…","1903",["1900","1928","1950"]],
+["Bulldog","The Bulldog became NU’s mascot at the start of the UAAP in…","1938",["1900","1950","2009"]],
+["Bulldog","The NU Bulldog is tagged the…","Mighty Bulldogs",["Fighting Bulls","Blue Warriors","Golden Hounds"]],
+["Org chart","Chairman of the Board of NU is…","Dr. Hans T. Sy",["Teodoro J. Ocampo","Dr. Renato Ermita Jr.","Atty. Arthur A. Sy"]],
+["Org chart","Vice Chairman of the Board is…","Mr. Teodoro J. Ocampo",["Dr. Hans T. Sy","Mr. Herbert T. Sy","Mr. Jose Nilo Ocampo"]],
+["Org chart","President/CEO of NU is…","Dr. Renato Carlos H. Ermita, Jr.",["Dr. Hans T. Sy","Mr. Teodoro J. Ocampo","Gabriel S. Cabardo"]],
+["Org chart","Corporate Secretary is…","Atty. Arthur A. Sy",["Herbert T. Sy","Susan Dimacali","Jo Ann Nantes"]],
+["Org chart","VP for Administrative Services is…","Mr. Jose Nilo Ocampo",["Mr. Teodoro Ocampo","Mr. Herbert Sy","Romnick Morte"]],
+["Org chart","Dean of the School of Accountancy and Management is…","Christine Stephanie Allenda",["Marilou N. Jamis","Dr. Mary Rose Paredes","Rita P. Aringo"]],
+["Org chart","Dean of the School of Information Technology is…","Marilou N. Jamis",["Serge T. Chua Jr.","Christine Allenda","Rita Aringo"]],
+["Org chart","Dean of the School of Optometry is…","Dr. Mary Rose S. Paredes",["Marilou Jamis","Rita Aringo","Edith Alamodin"]],
+["Org chart","Dean of the School of Architecture is…","Serge T. Chua, Jr.",["Telesforo Acopiado Jr.","Gabriel Cabardo","Harvey Bernaldez"]],
+["Org chart","Principal of Senior High School is…","Telesforo F. Acopiado, Jr.",["Serge Chua Jr.","Gabriel Cabardo","Ralph Baluyot"]],
+["Org chart","OIC Dean of the School of Arts and Sciences is…","Rita P. Aringo",["Marilou Jamis","Maria Rowena Espinosa","Mary Rose Paredes"]],
+["Org chart","The University Librarian (Learning Resource Center) is…","Dr. Edith A. Alamodin",["Jo Ann Nantes","Neresa Navarro","Hilda Lumbao"]],
+["Org chart","Registrar Assistant Director is…","Ms. Jo Ann Nantes",["Ms. Hilda Lumbao","Ms. Neresa Navarro","Ms. Jesca Agui"]],
+["Org chart","Treasury Senior Supervisor is…","Ms. Hilda H. Lumbao",["Ms. Jo Ann Nantes","Ms. Sarah Sanchez","Ms. Jesca Agui"]],
+["Org chart","Coordinator of Student Development and Activities is…","Neresa N. Navarro",["Sarah Bless Sanchez","Jesca Agui","Hilda Lumbao"]],
+["Org chart","Academic Services Director is…","Gabriel S. Cabardo",["Harvey Bernaldez","Romnick Morte","Jade Gayrama"]],
+["Org chart","Program Chair of BS Tourism Management is…","Maria Rowena D. Espinosa",["Ralph Julian Baluyot","Rita Aringo","Neresa Navarro"]],
+["Org chart","Marketing Coordinator is…","Jesca Agui",["Sarah Bless Sanchez","Hilda Lumbao","Jo Ann Nantes"]],
+["Org chart","Facilities Management Senior Supervisor is…","Engr. Jade P. Gayrama",["Romnick Morte","Harvey Bernaldez","Serge Chua Jr."]],
+["Osias","The first NU President was…","Camilo Osias",["Mariano Jhocson","Rafael Palma","Teodoro Ocampo"]],
+["Osias","Osias edited and wrote the…","7-volume Philippine Readers",["3-volume Noli Series","Nationalian Handbook","10-volume Civics Guide"]],
+["Osias","Osias’ nationalized education is NOT…","Exclusivist or anti-foreign",["Filipino in spirit","Open to global ideas","Rooted in Filipino history"]],
+["Osias","Which is NOT a part of Education for Philippine Citizenship?","Economic competition",["Civic awareness","National identity","Active participation"]],
+["Osias","Without strong nationalism, Filipinos risk…","Exploitation by predatory foreigners",["Overpopulation","Losing English","Too much democracy"]],
+["Osias","Osias said education must be nationalized, democratized and…","Internationalized",["Privatized","Commercialized","Digitized"]],
+["Osias","Pakikipagkapwa refers to…","Solidarity with others",["Respect for elders","Community spirit","Love of country"]],
+["Osias","Bayanihan refers to…","Community spirit",["Solidarity with others","Family loyalty","Faith"]],
+["Founder","The founder of NU is…","Mariano Fortunato Jhocson",["Crispulo Jhocson","Camilo Osias","Feliciano Hokson"]],
+["Founder","Mariano’s family nickname was…","Atoy",["Danding","Naning","Mommy"]],
+["Founder","Mariano’s father Crispulo was a…","Sculptor and wood carver",["Pharmacist","Teacher","Accountant"]],
+["Founder","Mariano studied at…","Ateneo Municipal de Manila",["University of Santo Tomas","Colegio Filipino","University of the Philippines"]],
+["Founder","The Frenchman who tutored Mariano in advanced accounting was…","O’Ferrel",["Rafael Palma","Manuel Flores","Hoc-Sung"]],
+["Founder","Mariano worked as a bookkeeper at…","Bazar Filipino",["Escolta Drugstore","Colegio Mercantil","Ateneo"]],
+["Founder","In 1897 Mariano earned Bachiller en Artes and…","Perito Mercantil",["Doctor of Laws","Bachelor of Commerce","Licenciado"]],
+["Founder","During the Revolution Mariano worked as a…","Schoolteacher in Mariquina",["Katipunero","Pharmacist","Guerrilla"]],
+["Founder","Why did Mariano spell the name “Jhocson”?","To avoid harassment due to revolutionary relatives",["To honor Spain","To sound more modern","A school requirement"]],
+["Founder","Cousin Feliciano, a Katipunero, changed the spelling to…","Hokson",["Jocson","Jhocson","Hoc-Sung"]],
+["Founder","Mariano’s first wife was…","Consuelo Luciano",["Miguela Martin","Marcela Alegrado","Florencia"]],
+["Founder","Mariano and Miguela Martin had how many children?","8",["2","6","10"]],
+["Founder","Mariano died on March 17, 1928 at age…","50",["40","60","35"]],
+["Founder","The eulogy for Mariano was delivered by…","Rafael Palma",["Camilo Osias","Hans Sy","Domingo Jhocson"]],
+["Founder","After Mariano’s death, who became NU’s comptroller?","Doña Miguela Martin",["Consuelo Luciano","Leticia Paguia","Pacita Ocampo"]],
+["Founder","NU was closed during the Japanese occupation and reopened in…","1945",["1928","1938","1950"]],
+["Founder","NU’s Golden Jubilee was in…","1950",["1940","1945","1963"]],
+["Founder","Which child was a guerrilla jailed in Fort Santiago and later Registrar?","Recaredo “Danding”",["Mariano Jr. “Naning”","Domingo","Florencia"]],
+["Founder","The “Czarina of Philippine Baseball” and first woman UAAP president was…","Leticia Jhocson-Paguia",["Remedios Custodio","Pacita Ocampo","Florencia Javier"]],
+["Founder","Who served as Treasurer and Secretary of the Board of Trustees?","Remedios Jhocson-Custodio",["Florencia Javier","Leticia Paguia","Pacita Ocampo"]],
+["Founder","Pacita Jhocson-Ocampo was Head of…","Purchasing Department",["Registrar","Student Affairs","Girls’ Dormitory"]],
+["Founder","Carla Falconit united fraternities and sororities as…","USONU",["UAAP","NUSC","GAINs"]],
+["Founder","Teodoro J. Ocampo served as NU President during…","2003-2018",["1950-1970","1990-2003","2018-2024"]],
+["Founder","The current University Registrar and 44-year service awardee is…","Pauline A. Paggao",["Jo Ann Nantes","Carla Falconit","Arline Paguia"]],
+["Founder","The Jhocson clan’s progenitor was a Hoc-Sung from…","Amoy, China",["Manila","Cavite","Barcelona"]],
+["Founder","The 1840 school of mercantile accounting was patterned after the commercial school of…","Barcelona",["Madrid","Manila","Amoy"]],
+["Founder","In 1865 who supervised all secondary and higher education in the Philippines?","The rector of UST",["The Ateneo rector","Mariano Jhocson","The Governor-General"]]
+];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var $=function(i){return document.getElementById(i)};
+var Q,i,score,locked,miss,ks="ABCD";
+function start(){Q=sh(B);i=0;score=0;miss=[];$("play").classList.remove("hide");$("end").classList.add("hide");show()}
+function show(){
+var q=Q[i];locked=false;
+$("cnt").textContent="Question "+(i+1)+" of "+Q.length;$("sc").textContent="Score "+score;
+$("pb").style.width=(i/Q.length*100)+"%";$("cat").textContent=q[0];$("qt").textContent=q[1];
+$("fb").textContent="";$("fb").className="fb";$("nx").disabled=true;
+$("nx").textContent=(i==Q.length-1?"Finish":"Next")+" (Enter)";
+var o=sh([q[2]].concat(q[3])),h=$("opts");h.innerHTML="";
+o.forEach(function(t,k){var b=document.createElement("button");b.className="opt";b.dataset.v=t;
+b.innerHTML="<kbd>"+ks[k]+"</kbd><span></span>";b.lastChild.textContent=t;b.onclick=function(){pick(k)};h.appendChild(b)})}
+function pick(k){
+if(locked)return;var bs=$("opts").children;if(!bs[k])return;locked=true;
+var q=Q[i],ok=bs[k].dataset.v==q[2];
+for(var n=0;n<bs.length;n++){bs[n].disabled=true;if(bs[n].dataset.v==q[2])bs[n].classList.add("ok")}
+if(ok){score++;$("fb").textContent="Correct!";$("fb").className="fb ok"}
+else{bs[k].classList.add("no");miss.push(q);$("fb").textContent="Not quite. Answer: "+q[2];$("fb").className="fb no"}
+$("sc").textContent="Score "+score;$("nx").disabled=false}
+function next(){
+if(!locked)return;i++;
+if(i>=Q.length)finish();else show()}
+function finish(){
+$("play").classList.add("hide");$("end").classList.remove("hide");
+var p=Math.round(score/Q.length*100);$("fs").textContent=score+" / "+Q.length+" ("+p+"%)";
+$("fm").textContent=p>=85?"Excellent! You’re ready.":p>=70?"Good. Review the misses below.":"Keep going. Re-read the reviewer, then reshuffle.";
+var h="";miss.forEach(function(q){h+='<div class="miss">'+q[0]+": "+q[1].replace(/</g,"&lt;")+"<br><b>"+q[2].replace(/</g,"&lt;")+"</b></div>"});
+$("ms").innerHTML=miss.length?"<h3>Review your misses</h3>"+h:"";window.scrollTo(0,0)}
+$("nx").onclick=next;$("rs").onclick=start;$("rt").onclick=start;
+document.addEventListener("keydown",function(e){
+if(e.ctrlKey||e.metaKey||e.altKey)return;
+var k=e.key.toLowerCase(),over=!$("end").classList.contains("hide");
+if(k=="r"){start();return}
+if(over){if(k=="enter"){start()}return}
+var n="abcd".indexOf(k);if(n<0&&"1234".indexOf(k)>=0)n=+k-1;
+if(n>=0){pick(n);return}
+if(k=="enter"||k==" "||k=="arrowright"){e.preventDefault();next()}});
+start();
+</script>
+</body>
+</html>
