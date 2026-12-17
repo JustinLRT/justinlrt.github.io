@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alternative Assessment Quiz Reviewer</title>
+<meta name="claude:search" content="A randomized 105-question multiple-choice accounting quiz reviewer covering standard-setting, cash and petty cash, biological assets, financial assets and impairment, and associates under the equity method. Answer with keyboard shortcuts, get instant feedback, and retry missed items. Looks like a clean flashcard-style practice test.">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#16202e;--mute:#5b6778;--line:#d3dae4;--acc:#1f4fd8;--accbg:#e4ebff;--ok:#0f7a43;--okbg:#dff5e8;--bad:#b3261e;--badbg:#fde4e2;--warn:#8a5a00;--warnbg:#fff1d1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--card:#18202b;--ink:#e8edf4;--mute:#9aa7b8;--line:#2b3644;--acc:#7da2ff;--accbg:#1d2a4a;--ok:#5fd694;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1815;--warn:#f2c46b;--warnbg:#33290f}}
+:root[data-theme="dark"]{--bg:#10151d;--card:#18202b;--ink:#e8edf4;--mute:#9aa7b8;--line:#2b3644;--acc:#7da2ff;--accbg:#1d2a4a;--ok:#5fd694;--okbg:#12301f;--bad:#ff8a80;--badbg:#3a1815;--warn:#f2c46b;--warnbg:#33290f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 90px}
+h1{font:700 26px/1.2 "Trebuchet MS",Verdana,sans-serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.ui{font-family:"Trebuchet MS",Verdana,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-family:"Trebuchet MS",Verdana,sans-serif;font-size:14px;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.q{font-size:19px;line-height:1.5;margin:0 0 14px;white-space:pre-line}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:11px 12px;margin:0 0 9px;font:inherit;font-size:16.5px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.k{flex:none;min-width:28px;height:28px;border-radius:6px;background:var(--accbg);color:var(--acc);font:700 14px/28px "Trebuchet MS",Verdana,sans-serif;text-align:center}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:var(--card)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .k{background:var(--bad);color:var(--card)}
+.fb{font:15px/1.45 "Trebuchet MS",Verdana,sans-serif;padding:10px 12px;border-radius:8px;margin:4px 0 12px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.note{background:var(--warnbg);color:var(--warn);font:14px/1.4 "Trebuchet MS",Verdana,sans-serif;padding:8px 12px;border-radius:8px;margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{font:600 15px "Trebuchet MS",Verdana,sans-serif;border:1.5px solid var(--acc);background:var(--acc);color:var(--card);border-radius:8px;padding:10px 16px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+kbd{font:600 12px "Trebuchet MS",Verdana,sans-serif;background:var(--accbg);color:var(--acc);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-family:"Trebuchet MS",Verdana,sans-serif;font-size:15.5px;cursor:pointer}
+.chk input{width:18px;height:18px}
+.score{font:700 44px/1 "Trebuchet MS",Verdana,sans-serif;margin:6px 0}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss p{margin:0 0 6px;font-size:16px}
+.miss small{font:14px "Trebuchet MS",Verdana,sans-serif;color:var(--mute);display:block}
+.help{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.help.on{display:flex}
+.help .card{max-width:420px;width:100%;font-family:"Trebuchet MS",Verdana,sans-serif;font-size:15px}
+.help table{width:100%;border-collapse:collapse}.help td{padding:5px 0;border-bottom:1px solid var(--line)}
+.hint{color:var(--mute);font:13px "Trebuchet MS",Verdana,sans-serif;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="help" id="help"><div class="card">
+<b>Shortcut keys</b>
+<table>
+<tr><td><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd></td><td>Pick an answer</td></tr>
+<tr><td><kbd>Enter</kbd> <kbd>Space</kbd> <kbd>→</kbd> <kbd>N</kbd></td><td>Next question</td></tr>
+<tr><td><kbd>←</kbd> <kbd>P</kbd></td><td>Previous question</td></tr>
+<tr><td><kbd>E</kbd></td><td>End and see results</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Back to setup</td></tr>
+<tr><td><kbd>?</kbd> <kbd>H</kbd></td><td>Show or hide this list</td></tr>
+<tr><td colspan="2" style="padding-top:8px"><b>Setup:</b> <kbd>1</kbd>–<kbd>5</kbd> toggle topics, <kbd>S</kbd> shuffle choices, <kbd>Enter</kbd> start</td></tr>
+<tr><td colspan="2"><b>Results:</b> <kbd>M</kbd> retry missed, <kbd>R</kbd> new random run, <kbd>Tab</kbd> setup</td></tr>
+</table>
+<div class="hint">Press any key to close.</div></div></div>
+<script>
+// [question, [A,B,C,D], correct index, debatable?]
+var Q=[
+["All of the following describe accounting, except",["A service activity","An information system","A universal language of business","An exact science rather than an art"],3],
+["Which is not embraced in the definition of accounting?",["Accounting information is quantitative","Accounting information is qualitative","Accounting information is financial in nature","Accounting information is useful in decision making"],1],
+["Accounting information is",["Useful in profitable business only","Considered the most important part of an information system","An integral part of business","Used only by CPAs"],2],
+["The following statements relate to the definition of accounting:\nI. Accounting is the art of recording, classifying and summarizing in a significant manner and in terms of money transactions and events which are in part at least of a financial character and interpreting results thereof.\nII. Accounting is the process of identifying, measuring and communicating economic information to permit informed judgment and decision by users of information.",["Statements I and II are true","Statements I and II are not true","Only statement I is true","Only statement II is true"],0],
+["What is the overall objective of accounting?",["To provide the information that the managers of an entity need to control the operations.","To provide information that the creditors can use in deciding whether to grant loans to an entity.","To measure the periodic income of the entity.","To provide quantitative financial information about an entity useful in making economic decision."],3],
+["What is the law regulating the practice of accountancy in the Philippines?",["R.A. No. 9298","R.A. No. 9198","R.A. No. 9928","R.A. No. 9892"],0],
+["It is the body authorized by law to promulgate rules and regulations affecting the practice of the accountancy profession in the Philippines.",["Board of Accountancy","Philippine Institute of Certified Public Accountants","Securities and Exchange Commission","Financial and Sustainability Reporting Standards Council"],0],
+["The Continuing Professional Development is required for",["Renewal of CPA license","Accreditation to practice the accountancy profession.","Both renewal of CPA license and accreditation to practice the accountancy profession.","Neither renewal of CPA license nor accreditation to practice the accountancy profession."],2],
+["Certified Public Accountants are licensed by",["PICPA","The Securities and Exchange Commission","The Financial Executives Institute of the Philippines","The state government"],3,1],
+["The following statements relate to the practice of public accounting:\nI. Single practitioners for the practice of public accounting shall be registered CPAs in the Philippines.\nII. Partners of partnership formed for the practice of public accounting shall be registered CPAs in the Philippines.\nIII. The SEC can register any corporation organized for the practice of public accounting.",["All statements are true","All statements are not true","Statements I and II are true","Statements II and III are true"],2],
+["What is the standard-setting body in the Philippines at the present time?",["Accounting Standards Council","Auditing and Assurance Standards Council","Securities and Exchange Commission","Financial and Sustainability Reporting Standards Council"],3],
+["All of the following are represented in FSRSC, except",["Board of Accountancy","Securities and Exchange Commission","Commission on Audit","Department of Budget and Management"],3],
+["The Philippine Financial Reporting Standards collectively include\nI. PFRS corresponding to IFRS\nII. PAS corresponding to IAS\nIII. Philippine Interpretations corresponding to IFRIC Interpretations",["I, II and III","I and II only","III only","I and III only"],0],
+["Accounting standard-setting has been characterized as",["A political process","Using the scientific method","Pure deductive reasoning","A legal process"],0],
+["GAAP is an abbreviation for",["Generally authorized accounting procedures","Generally applied accounting procedures","Generally accepted auditing practices","Generally accepted accounting principles"],3],
+["The International Accounting Standards Board was formed",["To enforce IFRS in foreign countries","To develop a single set of high quality IFRS","To establish accounting standards for multinational entities","To develop accounting standards for countries that do not have their own standard-setting bodies"],1],
+["The IASB declared that the merits of proposed standards are assessed",["From a position of neutrality","From a position of materiality","Based on possible impact on behavior","Based on arguments of lobbyist"],0],
+["The standard-setting process includes in the correct order",["Exposure draft, research, discussion paper and accounting standard","Research, exposure draft, discussion paper and accounting standard","Research, discussion paper, exposure draft and accounting standard","Discussion paper, research, exposure draft and accounting standard"],2],
+["The IASB publishes standards called",["International Accounting Standards","Financial Reporting Standards","International Financial Reporting Standards","Statement of Financial Accounting Standards"],2],
+["The IASB employs a due process system which",["Is an efficient system for collecting dues from members.","Enables interested parties to express their views on issues under consideration.","Identifies the most important accounting issues.","Requires that all CPAs must receive a copy of IFRS."],1],
+["What is due process in the standard-setting by IASB?",["IASB operates in full view of the public.","Public hearings can be held on proposed standards.","Interested parties can make their views known.","All of these are part of due process in standard-setting."],3],
+["What is a possible danger if politics plays too big a role in developing IFRS?",["Accounting standards are not truly generally accepted.","Individuals may influence the standards.","User groups become active.","The IASB delegates its authority to elected officials."],0],
+["Accounting standard setting",["Can be described as a political process which reflects political actions of various interested user groups.","Is based solely on research and empirical findings.","Is a legalistic process.","Is democratic in the sense that a majority of accountants must agree."],0],
+["The International Accounting Standards Board",["Was the predecessor to the IASC.","Can overrule the USA GAAP.","Promotes the use of high quality and understandable global accounting standards.","Has its headquarters in Geneva"],2],
+["IFRIC Interpretations issued by IASB",["Are considered authoritative and must be followed.","Cover newly identified financial reporting issues not specifically addressed.","Cover issues with conflicting interpretations.","All of these are true about IFRIC Interpretations."],3],
+["Generally accepted accounting principles",["Are accounting principles based on law.","Derive their credibility and authority from law.","Derive their authority from regulatory authority.","Derive their credibility and authority from recognition and acceptance by the accountancy profession."],3],
+["Which statement best describes generally accepted accounting principles?",["The accounting principles have been formulated in the public sector.","The accounting principles have been developed on the basis of such factors as usage and practical necessity.","The accounting principles are the same as laws.","The accounting principles do not apply to SMEs."],1],
+["Proper application of generally accepted accounting principles is most dependent upon",["Existence of specific guidelines","Oversight of regulatory bodies","External audit function","Professional judgment of the accountant"],3],
+["Once an accounting standard has been established",["The standard is continually reviewed to see if modification is necessary.","The standard is not reviewed.","The task of reviewing the standard is given to a national organization of CPAs.","No revisions should be made to the standard."],0],
+["The primary responsibility for properly applying GAAP lies with",["External auditor","Internal auditor","Management","National accounting organization"],2],
+["All of the following may be included in cash, except",["Currency","Money market instrument","Checking account balance","Saving account balance"],1],
+["Which statement is not true about reporting bank overdraft under IFRS?",["Overdraft typically cannot be offset against positive balance in other cash account but reported as current liability.","Generally, cash overdraft is not allowed.","Overdraft can be offset against other bank account when payable on demand and often fluctuates from positive to overdrawn as an integral part of cash management.","Bank overdraft can never be included as component of cash and cash equivalents."],3],
+["What is a compensating balance?",["Saving account balance","Demand deposit account balance","Temporary investment as collateral for loan","Minimum deposit required to be maintained in connection with a borrowing arrangement"],3],
+["Compensating balance represents",["Fund in a bank account that cannot be spent","Balance in a payroll checking account","Account that is subject to bank service charge","Account on which a bank pays interest"],0],
+["A compensating balance",["Must be included in cash and cash equivalent.","Which is legally restricted and related to a long-term loan is classified as current asset.","Which is legally restricted and related to a short-term loan is classified separately as current asset.","Which is not legally restricted as to withdrawal is classified separately as current asset."],2],
+["A cash equivalent is a short-term, highly liquid investment readily convertible into known amount of cash and",["Is acceptable as a means to pay current liability","Has a greater current market value","Bears a prime interest rate","Is so near maturity that it presents insignificant risk of change in interest rate"],3],
+["Highly liquid investments are cash equivalents if the maturity is three months or less",["From the date the investments are acquired","From the end of reporting period","From the date of issue of financial statements","From the beginning of reporting period"],0],
+["All can be classified as cash and cash equivalents, except",["Redeemable preference shares due in 60 days","Commercial papers due for repayment in 90 days","Equity investments","A bank overdraft"],2,1],
+["Cash equivalents do not include",["Money market funds","Treasury bonds","BSP treasury bills","Commercial papers"],1],
+["Cash equivalents are",["Treasury bills and money market instruments.","Investments with original maturity of three months or less.","Readily convertible into known amount of cash.","All of these are features of cash equivalents."],3,1],
+["The internal control feature specific to petty cash is",["Separation of duties","Assignment of responsibility","Proper authorization","Imprest system"],3],
+["What is the major purpose of an imprest petty cash fund?",["To effectively plan cash inflows and outflows","To ease the payment of cash to vendors","To determine the honesty of the petty cashier","To effectively control cash disbursements"],3],
+["The petty cash fund account is debited",["Only when the fund is created.","When the fund is created and every time it is replenished.","When the fund is created and when the size of the fund is increased.","When the fund is decreased."],2],
+["In reimbursing the imprest petty cash fund, which of the following statements is true?",["Cash is debited","Petty cash is debited","Petty cash is credited","Expense accounts are debited"],3],
+["Petty cash fund is",["Separately classified as current asset","Money kept on hand for making minor disbursements of coin and currency rather than by writing checks","Set aside for the payment of payroll","Restricted cash"],1],
+["A cash short and over account",["Is not generally accepted.","Is debited when the petty cash fund proves out over.","Is debited when the petty cash fund proves out short.","Is a contra account to cash."],2],
+["Which statement in relation to petty cash fund is false?",["Each disbursement from petty cash should be supported by a petty cash voucher.","The creation of a petty cash fund requires a journal entry to reflect the transfer of fund out of the general cash account.","At any time, the sum of the cash in the petty cash fund and the total of petty cash vouchers should equal the amount for which the imprest petty cash fund was established.","With the establishment of an imprest petty cash fund, one person is given the authority and responsibility for issuing checks to cover minor disbursements."],3],
+["Which statement in relation to the cash short or over account is true?",["It would be impossible to have cash shortage or overage if employees were paid in cash rather than by check.","The entry to account for daily cash sales for which a small amount of cash shortage existed would include a debit to cash short or over account.","If the cash short or over account has a debit balance at the end of the period it must be debited to an expense account.","A credit balance in a cash short or over account shall be considered a liability because the short changed customer will demand return of this amount."],1],
+["Which statement in relation to an imprest petty cash is incorrect?",["The imprest petty cash system in effect adheres to the rule of disbursement by check.","Entries are made to the petty cash account only to increase or decrease the size of the fund or to adjust the balance if not replenished at year-end.","The petty cash account is debited when the fund is replenished.","The petty cash fund is reported as part of cash and cash equivalents under current assets."],2],
+["Which statement is true when an imprest petty cash fund is used?",["The balance of the petty cash fund should be reported as a long-term investment.","The petty cashier’s summary of petty cash payments serves as a journal entry that is posted to the appropriate general ledger account.","The reimbursement of the petty cash fund should be credited to the cash account.","Entries that include a credit to the cash account should be recorded at the time the payments from the petty cash fund are made."],2],
+["Biological assets",["Are found only in Biotech entities.","Are living animals or living plants and must disclosed as a separate line item in the statement of financial position.","Must be measured at cost.","Do not generally have future economic benefit."],1],
+["Biological assets are measured at",["Fair value less cost of disposal","Fair value plus cost disposal","Cost","Cost less accumulated depreciation"],0],
+["Agricultural activity includes all of the following, except",["Raising livestock","Perennial cropping","Aquaculture","Ocean fishing"],3],
+["Agricultural produce is",["The harvested product from biological asset accounted for as inventory","Measured at the time of harvest at the cost of production.","Measured at each reporting period at fair value.","Presented as biological asset"],0],
+["Agricultural produce harvested is measured at",["Fair value","Fair value less cost of disposal at the point of harvest","Cost less cost of disposal","Fair value plus cost of disposal at the point of harvest"],1],
+["A bearer plant is a living plant that",["Is used in the production or supply of agricultural produce.","Is used to bear produce for more than one period.","Has a remote likelihood of being sold as agricultural produce, except for incidental scrap sales.","Must possess all of these characteristics."],3],
+["All of the following can be considered bearer plant, except",["Coconut tree","Grape vine","Rubber tree","Tree in a forest plantation to be harvested and sold as log or lumber"],3],
+["According to IASB, bearer plants are accounted for as",["Biological assets with disclosure","Biological assets without disclosure","Property, plant and equipment","Noncurrent investment"],2],
+["According to IASB, bearer animals are accounted for as",["Biological assets","Property, plant and equipment","Investment property","Agricultural produce"],0],
+["Animals related to recreational activities are classified as",["Biological asset","Property, plant and equipment","Investment property","Intangible asset"],1],
+["Generally speaking, biological assets relating to agricultural activity shall be measured using",["Historical cost","Historical cost less depreciation less impairment","A fair value approach","Net realizable value"],2],
+["A gain or loss arising on the initial recognition of a biological asset and from a change in the fair value less cost of disposal of a biological asset shall be included in",["Net income or net loss for the period","Other comprehensive income","A revaluation reserve","Retained earnings"],0],
+["Where there is a long aging or maturation process after harvest, the harvested product shall be accounted for as",["Biological asset","Inventory","Property, plant and equipment","Investment property"],1],
+["Which of the following criteria must not be satisfied before a biological asset can be recognized?",["The entity controls the asset as a result of past event.","It is probable that future economic benefits relating to the asset will flow to the entity.","An active market for the asset exists.","The fair value can be measured reliably."],2],
+["Land that is related to agricultural activity is measured",["At fair value.","In the same manner as Property, Plant and Investment Property.","At fair value in combination with the biological asset.","At the resale value separate from the biological asset."],1],
+["Which is not classified as biological asset?",["Dairy cattle","Chicken","Egg","Tree"],2],
+["Which would be classified as agricultural produce?",["Lumber","Bush","Butter","Apple"],3],
+["Which is not classified as agricultural produce?",["Sugar","Wool","Cotton","Milk"],0],
+["Which would be classified as a product after harvest?",["Cotton","Wool","Banana","Cheese"],3],
+["Which is not classified as product after harvest?",["Carpet","Logs","Sausage","Carcass"],1,1],
+["Depending on the business model for managing financial assets, an entity shall classify financial assets subsequent to initial recognition at",["Fair value through profit or loss","Amortized cost","Fair value through other comprehensive income","All of these are used in measuring financial assets"],3],
+["A debt investment is measured at amortized cost",["By irrevocable election","When the debt investment is managed and evaluated on a document risk management strategy.","When the debt investment is held for trading","When the business model is to collect contractual cash flows that are solely payments of principal and interest."],3],
+["The irrevocable election to present subsequent changes in fair value in other comprehensive income is applicable only to",["Investment in equity instrument not held for trading.","Investment in equity instrument held for trading.","Financial asset measured at amortized cost.","Financial asset measured at fair value."],0],
+["A debt investment shall be measured at fair value through other comprehensive income",["When the debt investment is held for trading.","When the debt investment is not held for trading.","By irrevocable designation.","When the business model is to collect contractual cash flows and also to sell the financial asset"],3,1],
+["Which is not a category of financial assets?",["Financial assets at fair value through profit or loss","Financial assets at fair value through other comprehensive income","Financial assets at amortized cost","Financial assets held for sale"],3],
+["Under IFRS, the presumption is that equity investments are",["Held for trading","Held to profit from price changes","Held for trading and held to profit from price changes","Held as financial assets at fair value through other comprehensive income"],2,1],
+["Entities are required to measure financial asset based on all of the following, except",["The business model for managing financial asset.","Whether the financial asset is a debt or an equity investment.","The contractual cash flow characteristics of the financial asset.","All of the choices are required."],3],
+["Debt investments that meet the business model and contractual cash flow tests are reported at",["Net realizable value","Fair value","Amortized cost","The lower of amortized cost and fair value"],2,1],
+["Debt investments not held for collection are measured and reported at",["Amortized cost","Fair value","The lower of amortized cost and fair value","Net realizable value"],1],
+["Debt investments reported at amortized cost are",["Managed and evaluated based on a documented risk management strategy","Trading debt investments","Held for collection of contractual cash flows","Are held for collection of contractual cash flows and for trading"],2],
+["Equity investments irrevocably accounted for at FVOCI are",["Nontrading investments of less than 20%.","Trading investments of less than 20%.","Investments of between 20% and 50%.","Investments of more than 50%."],0],
+["What financial assets are assessed for impairment?",["Equity investments at FVPL","Equity investments at FVOCI","Debt investments at FVPL","Debt investments at amortized cost and debt investments at FVOCI"],3],
+["Impairments of debt investments at amortized cost are",["Based on discounted contractual cash flows.","Recognized as component of OCI.","Based on fair value for nontrading investments.","Evaluated at each reporting date."],3],
+["An impairment loss is the excess of the carrying amount of the debt investment over",["Expected cash flows","Present value of the expected cash flows","Contractual cash flows","Present value of the contractual cash flows"],1],
+["Under IFRS, an entity",["Should evaluate every investment for impairment.","Accounts for an impairment as component of OCI.","Calculates the impairment loss on debt investment as the excess of carrying amount over the expected discounted future cash flow.","Should recognize impairment of equity investment measured at fair value."],2],
+["It is an entity over which the investor has significant influence.",["Associate","Investee","Venture capital organization","Mutual fund"],0],
+["Which statement best describes significant influence?",["The holding of a significant proportion of investee another entity","The contractually agreed sharing of control","The power to participate in the financial and operating policy decisions of an investee","The mutual sharing in the risks and benefits"],2],
+["When an entity holds between 20% and 50% of an investee",["The investor must use the equity method.","The investor should use the equity method unless circumstances indicate that it is unable to exercise significant influence over the investee.","The investor must use the cost method","The investor must use the fair value method."],1],
+["How is goodwill arising on the acquisition of an associate dealt with in the financial statements?",["It is amortized.","It is impairment tested individually.","It is written off as loss.","Goodwill is not recognized separately within the carrying amount of the investment."],3],
+["How is the impairment test carried out for an associate?",["The goodwill is impairment tested individually.","The entire carrying amount of the investment is tested for impairment by comparing the recoverable amount with the carrying amount.","The carrying amount of the investment shall be compared with the market value.","The recoverable amounts of all investments in associates shall be associated together."],1],
+["An investor shall discontinue the use of the equity method when",["The investor ceases to have significant influence over the associate.","The associate operates under severe long-term restrictions.","The investor ceases to have control over the associate.","The business activities of the investor and associate are dissimilar."],0],
+["When an investment ceases to be an associate, the fair value of the investment at the date when it ceases to be an associate",["Is regarded as its cost on initial recognition as a financial asset.","Is regarded as its fair value on initial recognition as a financial asset.","Is regarded as its fair value on initial recognition as a financial liability.","Is regarded as its amortized cost on initial recognition as an investment."],1],
+["On January 1, 2024, an entity purchased 10% of an investee’s ordinary shares. The entity purchased additional shares bringing the ownership up to 40% of the investee’s ordinary shares outstanding on August 1, 2024. During October 2024, the investee declared and paid a cash dividend on all of the outstanding ordinary shares. How much investment income should be reported for 2024?",["10% of investee’s income from January 1 to July 31, 2024 plus 40% of investee’s income from August 1 to December 31, 2024","40% of investee’s income from August 1 to December 31, 2024","40% of investee’s income for 2024","Amount equal to dividends received from the investee"],1],
+["The equity method is not applicable under all of the following circumstances, except",["The investor is a wholly-owned subsidiary.","The investor’s debt and equity instruments are not traded.","The investor is in the process of filing financial statements with a regulatory body for the purpose of issuing debt and equity instruments in a public market.","The ultimate parent of the investor produces consolidated financial statements."],2],
+["What is the accounting treatment when the financial statements of an associate are not prepared as of the same date as the financial statements of the investor?",["The associate shall prepare financial statements at the same date as that of the investor.","The financial statements of the associate prepared up to a different date would be used.","Any major transactions during the time gap of the financial statements shall be accounted for.","As long as the gap is not greater than three months, there is no problem."],2,1],
+["After the date of acquisition, the investment account using the equity method would",["Not be affected by the share of the earnings or losses of the investee","Not be affected by the share of the earnings of the investee but be decreased by the share of the losses of the investee","Be increased by the share of the earnings of the investee but not be affected by the share of the losses of the investee","Be increased by the share of the earnings of the investee and decreased by the share of the losses of the investee"],3],
+["Under the equity method of accounting for investments, an investor recognizes its share of the earnings in the period in which the",["Investor sells the investment","Investee declares a dividend","Investee pays dividend","Earnings are reported by the investee"],3],
+["When an investor uses the equity method to account for investment in ordinary shares, the investment account is increased when the investor recognizes",["A proportionate interest in the net income of the investee","A cash dividend received from the investee","Periodic amortization of the goodwill","Depreciation related to the excess of market value over carrying amount of the investee’s depreciable assets at the date of purchase by the investor."],0],
+["When an investor uses the equity method to account for investment in ordinary shares, cash dividends received by the investor from the investee shall be recorded as",["Dividend income","A deduction from investor’s share of the investee’s profit","A deduction from investment account","A deduction from shareholders’ equity"],2],
+["An investor uses the equity method to account for investment in ordinary shares. The purchase price implies a fair value of the investee’s depreciable assets in excess of the investee’s net asset carrying amount. The investor’s amortization of the excess",["Decreases the investment account","Decreases the goodwill account","Increases the investment income","Does not affect the investment account"],0],
+["An investor uses the equity method to account for the purchase of an investee’s ordinary shares. On the date of acquisition, the fair value of the investee’s inventory and land exceeded their carrying amount. How would inventory excess and land excess affect respectively the investor’s equity in earnings of the investee for the current year if the inventory and land remained unsold at year-end?",["Decrease, Decrease","No effect, No effect","Increase, Increase","Decrease, No effect"],1],
+["The excess of investor’s share of the fair value of the associate’s net assets over the cost of the investment is",["Included in the determination of the investor’s share of the associate’s net income or loss in the period in which the investment is acquired.","Credited to retained earnings directly.","Included in other comprehensive income.","A deferred gain."],0],
+["An investor uses the equity method to account for 30% investment. Amortization of the investor’s share of the excess of fair value over carrying amount of depreciable asset at the date of the purchase shall be reported in the investor’s income statement as part of",["Other expense","Depreciation expense","Equity in earnings of investee","Amortization of goodwill"],2],
+["When an investor purchases sufficient ordinary shares to gain significant influence over the investee, what is the proper accounting treatment of any excess of cost over the carrying amount of the net assets acquired?",["The excess remains in the investment account until it is sold.","The excess is immediately expensed in the period in which the investment is made.","The excess is amortized over the time period that is reasonable in the light of the underlying cause of the excess.","The excess is charged to retained earnings at the time the investor resells the investment."],2,1],
+["An investor uses the equity method of accounting for a 30% ownership in an investee. At year-end, the investor has a receivable from the investee. How should the receivable be reported in the investor’s financial statements for the current year?",["The entire receivable should be offset against investee’s payable to the investor.","Seventy percent of the receivable should be separately reported with the balance offset against 30% of investee’s payable to the investor.","The total receivable should be disclosed separately.","The total receivable should be included as part of the investment in associate, without separate disclosure"],2]
+];
+var SEC=[["Accounting and standard-setting",0,30],["Cash and petty cash",30,50],["Biological assets and agricultural produce",50,70],["Financial assets and impairment",70,85],["Associates and the equity method",85,105]];
+var L="ABCD",app=document.getElementById("app"),helpEl=document.getElementById("help");
+var S={screen:"setup",secs:[1,1,1,1,1],shuffle:false,order:[],pos:0,ans:{},perm:{}};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function tab(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fixed(i){return /all of (these|the)|both|neither|statements|, i |^i, /i.test(Q[i][1].join("|"))||/all of|statement/i.test(Q[i][0])===false&&false}
+function canShuffle(i){return !/all of (these|the choices)|both |neither |all statements|statements i/i.test(Q[i][1].join("|"))&&!/^[IVX]+\./m.test(Q[i][0]) }
+function start(idxs){
+  S.order=shuffle(idxs.slice());S.pos=0;S.ans={};S.perm={};
+  S.order.forEach(function(i){var p=[0,1,2,3];if(S.shuffle&&canShuffle(i))shuffle(p);S.perm[i]=p});
+  S.screen="quiz";render();
+}
+function allSelected(){var r=[];SEC.forEach(function(s,k){if(S.secs[k])for(var i=s[1];i<s[2];i++)r.push(i)});return r}
+function render(){
+  if(S.screen==="setup")return setup();
+  if(S.screen==="quiz")return quiz();
+  results();
+}
+function setup(){
+  var n=allSelected().length,h='<h1>Alternative Assessment reviewer</h1><p class="sub ui">105 multiple-choice items. Questions come in random order every run.</p><div class="card ui">';
+  SEC.forEach(function(s,k){h+='<label class="chk"><input type="checkbox" data-s="'+k+'"'+(S.secs[k]?" checked":"")+'><span><kbd>'+(k+1)+'</kbd> '+s[0]+' <span style="color:var(--mute)">(Q'+(s[1]+1)+'–'+s[2]+')</span></span></label>'});
+  h+='<label class="chk"><input type="checkbox" id="shf"'+(S.shuffle?" checked":"")+'><span><kbd>S</kbd> Shuffle answer choices too <span style="color:var(--mute)">(items like “all of these” stay in place)</span></span></label>';
+  h+='<div class="row"><button class="btn" id="go"'+(n?"":" disabled")+'>Start '+n+' questions <kbd>Enter</kbd></button><button class="btn alt" id="hb"><kbd>?</kbd> Shortcuts</button></div></div>';
+  h+='<p class="hint">Starred items in the answer key are debatable. They show a small note after you answer.</p>';
+  app.innerHTML=h;
+  app.querySelectorAll("[data-s]").forEach(function(c){c.onchange=function(){S.secs[+c.dataset.s]=c.checked?1:0;setup()}});
+  document.getElementById("shf").onchange=function(e){S.shuffle=e.target.checked};
+  document.getElementById("go").onclick=function(){start(allSelected())};
+  document.getElementById("hb").onclick=toggleHelp;
+}
+function quiz(){
+  var idx=S.order[S.pos],q=Q[idx],p=S.perm[idx],sel=S.ans[idx],done=sel!==undefined,total=S.order.length;
+  var answered=Object.keys(S.ans).length;
+  var h='<div class="top"><span>Question '+(S.pos+1)+' of '+total+'</span><span>Original no. '+(idx+1)+'</span></div><div class="bar"><i style="width:'+(answered/total*100)+'%"></i></div><div class="card"><p class="q">'+tab(q[0])+'</p>';
+  for(var d=0;d<4;d++){
+    var cls="opt";
+    if(done){if(p[d]===q[2])cls+=" ok";else if(d===sel)cls+=" bad"}
+    h+='<button class="'+cls+'" data-d="'+d+'"'+(done?" disabled":"")+'><span class="k">'+L[d]+'</span><span>'+tab(q[1][p[d]])+'</span></button>';
+  }
+  if(done){
+    var right=p[sel]===q[2],ci=p.indexOf(q[2]);
+    h+='<div class="fb ui '+(right?"ok":"bad")+'">'+(right?"Correct.":"Not quite. The answer is "+L[ci]+".")+'</div>';
+    if(q[3])h+='<div class="note">The answer key marks this item as debatable. Check it against your lecture slides.</div>';
+  }
+  h+='<div class="row"><button class="btn alt" id="pv"'+(S.pos?"":" disabled")+'><kbd>←</kbd> Back</button><button class="btn" id="nx">'+(S.pos===total-1?"Finish":"Next")+' <kbd>Enter</kbd></button><button class="btn alt" id="en"><kbd>E</kbd> End</button></div></div><p class="hint ui">Score so far: '+score()+' / '+answered+'. Press <kbd>?</kbd> for shortcuts.</p>';
+  app.innerHTML=h;
+  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.d)}});
+  document.getElementById("pv").onclick=prev;document.getElementById("nx").onclick=next;document.getElementById("en").onclick=finish;
+}
+function score(){var c=0;S.order.forEach(function(i){if(S.ans[i]!==undefined&&S.perm[i][S.ans[i]]===Q[i][2])c++});return c}
+function pick(d){var i=S.order[S.pos];if(S.ans[i]!==undefined)return;S.ans[i]=d;quiz()}
+function next(){if(S.pos<S.order.length-1){S.pos++;quiz();window.scrollTo(0,0)}else finish()}
+function prev(){if(S.pos>0){S.pos--;quiz();window.scrollTo(0,0)}}
+function finish(){S.screen="results";render();window.scrollTo(0,0)}
+function missed(){return S.order.filter(function(i){return S.ans[i]===undefined||S.perm[i][S.ans[i]]!==Q[i][2]})}
+function results(){
+  var t=S.order.length,a=Object.keys(S.ans).length,c=score(),m=missed();
+  var h='<h1>Results</h1><div class="card ui"><div class="score">'+c+' / '+t+'</div><div>'+Math.round(c/t*100)+'% correct'+(a<t?'. '+(t-a)+' left unanswered.':'.')+'</div><div class="row"><button class="btn" id="rm"'+(m.length?"":" disabled")+'><kbd>M</kbd> Retry '+m.length+' missed</button><button class="btn alt" id="rr"><kbd>R</kbd> New random run</button><button class="btn alt" id="st"><kbd>Tab</kbd> Setup</button></div></div>';
+  if(m.length){h+='<h1 style="font-size:20px;margin-top:22px">Missed or skipped</h1><div class="card">';
+    m.forEach(function(i){var q=Q[i],p=S.perm[i],s=S.ans[i];h+='<div class="miss"><p><b>#'+(i+1)+'.</b> '+tab(q[0])+'</p><small>Answer: '+tab(q[1][q[2]])+'</small>'+(s!==undefined?'<small>You chose: '+tab(q[1][p[s]])+'</small>':'<small>Not answered</small>')+'</div>'});
+    h+='</div>'}
+  app.innerHTML=h;
+  document.getElementById("rm").onclick=retry;document.getElementById("rr").onclick=again;document.getElementById("st").onclick=toSetup;
+}
+function retry(){var m=missed();if(m.length)start(m)}
+function again(){start(allSelected().length?allSelected():Q.map(function(_,i){return i}))}
+function toSetup(){S.screen="setup";render()}
+function toggleHelp(){helpEl.classList.toggle("on")}
+helpEl.onclick=function(){helpEl.classList.remove("on")};
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key,lk=k.toLowerCase();
+  if(helpEl.classList.contains("on")){helpEl.classList.remove("on");e.preventDefault();return}
+  if(k==="?"||(lk==="h"&&S.screen!=="setup")){toggleHelp();e.preventDefault();return}
+  if(S.screen==="setup"){
+    if(k>="1"&&k<="5"){S.secs[+k-1]^=1;setup()}
+    else if(lk==="s"){S.shuffle=!S.shuffle;setup()}
+    else if(k==="Enter"&&allSelected().length){start(allSelected())}
+    else if(lk==="h"){toggleHelp()}
+    else return;
+    e.preventDefault();return;
+  }
+  if(S.screen==="quiz"){
+    var d=-1;if("abcd".indexOf(lk)>-1&&lk.length===1)d=lk.charCodeAt(0)-97;else if(k>="1"&&k<="4")d=+k-1;
+    if(d>-1)pick(d);
+    else if(k==="Enter"||k===" "||k==="ArrowRight"||lk==="n")next();
+    else if(k==="ArrowLeft"||lk==="p")prev();
+    else if(lk==="e")finish();
+    else if(k==="Tab")toSetup();
+    else return;
+    e.preventDefault();return;
+  }
+  if(lk==="m")retry();else if(lk==="r"||k==="Enter")again();else if(k==="Tab")toSetup();else return;
+  e.preventDefault();
+});
+render();
+</script>
+</body>
+</html>
