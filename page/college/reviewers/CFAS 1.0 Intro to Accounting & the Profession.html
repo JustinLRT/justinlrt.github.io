@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CFAS Quiz: Intro to Accounting &amp; the Profession</title>
+<meta name="claude:search" content="Multiple-choice quiz for the CFAS (Conceptual Framework and Accounting Standards) introduction lesson. About 75 questions on accounting basics, concepts, branches, the Philippine profession, PH standard-setting and international organizations like IASB, ISSB, IFAC and IOSCO. Questions and choices reshuffle on every reload.">
+<style>
+:root{--bg:#f2f5f9;--card:#fff;--ink:#14213d;--mut:#5b6679;--acc:#2457c5;--amb:#e8a317;--ok:#1f8a4c;--bad:#c23b3b;--okb:#e3f4ea;--badb:#fbe6e6;--line:#d5dce8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1420;--card:#18212f;--ink:#e8edf6;--mut:#9aa7bd;--acc:#6f9bff;--amb:#f2b83a;--ok:#4cc17f;--bad:#ff7a7a;--okb:#16352a;--badb:#3d2024;--line:#2b384d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1420;--card:#18212f;--ink:#e8edf6;--mut:#9aa7bd;--acc:#6f9bff;--amb:#f2b83a;--ok:#4cc17f;--bad:#ff7a7a;--okb:#16352a;--badb:#3d2024;--line:#2b384d;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font:700 1.15rem/1.3 "Trebuchet MS",system-ui,sans-serif;margin:4px 0 12px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:.85rem system-ui,sans-serif;color:var(--mut)}
+select,button{font:inherit;font-family:system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:12px 0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.stats{display:flex;justify-content:space-between;font:.85rem system-ui,sans-serif;color:var(--mut)}
+#q{margin:14px 0;padding:20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px}
+#tag{font:.8rem system-ui,sans-serif;color:var(--mut);margin-bottom:8px}
+#qt{font-size:1.2rem;line-height:1.45}
+#opts{display:grid;gap:8px;margin:12px 0}
+.o{display:flex;gap:10px;text-align:left;padding:12px;font:1rem/1.4 Georgia,serif;width:100%}
+.o b{font-family:system-ui,sans-serif;color:var(--acc);min-width:1.4em}
+.o.ok{background:var(--okb);border-color:var(--ok)}.o.bad{background:var(--badb);border-color:var(--bad)}
+.o:disabled{cursor:default;opacity:1;color:var(--ink)}
+#nx{width:100%;padding:12px;font-weight:700;background:var(--acc);color:#fff;border-color:var(--acc)}
+#nx[hidden]{display:none}
+#fb{font:.95rem system-ui,sans-serif;min-height:1.4em;margin:4px 0}
+.keys{margin-top:14px;font:.8rem/1.8 system-ui,sans-serif;color:var(--mut)}
+kbd{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font:inherit;color:var(--ink)}
+.res{text-align:center}.res .big{font:700 2.4rem system-ui,sans-serif;color:var(--acc)}
+.res button{margin:6px}
+.rv{text-align:left;font-size:.95rem;margin-top:12px}.rv div{padding:8px 0;border-top:1px solid var(--line)}.rv em{color:var(--ok);font-style:normal}
+</style></head><body><main>
+<h1>CFAS Quiz: Intro to Accounting &amp; the Profession</h1>
+<div class="bar"><label>Topic <select id="cat"></select></label><button id="rs" title="S">Restart</button></div>
+<div class="prog"><i id="pb"></i></div>
+<div class="stats"><span id="pos"></span><span id="sc"></span></div>
+<div id="q"><div id="tag"></div><div id="qt"></div></div>
+<div id="opts"></div><div id="fb" aria-live="polite"></div>
+<button id="nx" hidden>Next (Enter)</button>
+<div class="keys"><kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> answer &nbsp; <kbd>Enter</kbd> / <kbd>Space</kbd> next &nbsp; <kbd>S</kbd> restart &nbsp; <kbd>T</kbd> next topic</div>
+</main>
+<script>
+const CATS={A:"Basics & Events",C:"Concepts",B:"Branches",P:"Profession",S:"PH Standard-Setting",O:"Organizations & IFRS"};
+const RAW=`A|Which body describes accounting as a “service activity”?|ASC|AICPA|AAA|IFAC
+A|Per the AAA, accounting is the process of|identifying, measuring and communicating economic information|recording, classifying and summarizing transactions|auditing, taxing and reporting results|planning, controlling and directing operations
+A|Per the AICPA, accounting is the art of|recording, classifying and summarizing, then interpreting results|identifying, measuring and communicating|budgeting, forecasting and controlling|collecting, auditing and certifying
+A|Which activity decides whether an event will be recognized?|Identifying|Measuring|Communicating|Summarizing
+A|Assigning numbers, normally in money, to events is|Measuring|Identifying|Communicating|Classifying
+A|The overall objective of accounting is to give useful financial information particularly to|owners and creditors|competitors and suppliers|the general public only|tax collectors only
+A|General purpose accounting information is governed by the|PFRSs|Tax Code|management policies|BIR regulations
+A|An example of special purpose accounting information comes from|managerial accounting|financial accounting|PFRS-based statements|general purpose statements
+A|A donation received is a|non-reciprocal transfer|reciprocal exchange|production event|casualty
+A|Obsolescence is an|external event other than transfer|exchange|internal production event|non-reciprocal transfer
+A|A fire loss is an internal event called|casualty|production|exchange|obsolescence
+A|Turning resources into finished goods is|production|casualty|an exchange|a non-reciprocal transfer
+A|The most commonly used measurement base is|historical cost|fair value|present value|realizable value
+A|Which item is valued by opinion?|Uncollectible accounts|Land at cost|Cash at face amount|Ordinary share capital at par
+A|Which item is valued by fact?|Land at cost|Provisions|Uncollectible accounts|Retained earnings
+C|Treating the entity separately from its owners is the|separate entity concept|going concern concept|time period concept|materiality concept
+C|Ignoring changes in purchasing power reflects the|stable monetary unit concept|accrual basis|prudence concept|consistency concept
+C|Information is material if its omission or misstatement could|influence economic decisions|increase the cost of reporting|change the accounting period|reduce taxes payable
+C|“Cost of information should not exceed its benefit” is the|cost-benefit concept|materiality concept|matching principle|full disclosure principle
+C|Recognizing effects when they occur, not when cash moves, is the|accrual basis|realization concept|historical cost concept|fund theory
+C|“All components of a complete set of financial statements are interrelated” is|articulation|consistency|full disclosure|materiality
+C|Expensing costs when the related revenue is recognized is|matching|immediate recognition|systematic allocation|realization
+C|Casualty and impairment losses are expensed under|immediate recognition|matching|systematic and rational allocation|accrual
+C|Depreciation best illustrates|systematic and rational allocation|immediate recognition|matching of revenue|realization
+C|Not overstating assets or income and not understating liabilities or expenses is|prudence|consistency|materiality|going concern
+C|Residual equity theory: Assets − Liabilities − Preferred equity =|Ordinary shareholders’ equity|Total equity|Retained earnings|Net income
+C|Fund theory’s accounting objective is|custody and administration of funds|measuring owners’ wealth|maximizing profit|tax minimization
+C|The going concern assumption means the entity|operates for an indefinite period|is liquidated next year|has no owners|reports only cash
+B|Which branch focuses on general purpose financial statements?|Financial accounting|Management accounting|Cost accounting|Tax accounting
+B|Cost accounting analyzes the costs of|materials, labor and overhead|taxes and penalties|public funds|estates
+B|Auditing is evaluating assertions against criteria and|expressing an opinion|preparing tax returns|designing forms|computing costs
+B|The Cap and Trade Scheme is an example of|environmental (carbon) accounting|fiduciary accounting|estate accounting|price-level accounting
+B|Accounting for hyperinflationary economies is|price-level accounting|social responsibility accounting|fiduciary accounting|government accounting
+B|Accounting for a deceased person’s assets is|estate accounting|fiduciary accounting|carbon accounting|cost accounting
+B|Managing property for another person’s benefit is|fiduciary accounting|estate accounting|government accounting|management accounting
+B|Creative thinking is most important in|identifying alternative solutions|evaluating alternatives|auditing assertions|recording transactions
+P|Public accountancy means rendering services to|more than one client on a fee basis|only one employer|government agencies only|only a CPA’s relatives
+P|The law regulating accountancy in the Philippines is|RA 9298|RA 10912|RA 8799|RA 7160
+P|The CPD law for regulated professions is|RA 10912|RA 9298|RA 11232|RA 8424
+P|The BOA consists of a chairperson and how many members?|Six|Four|Eight|Ten
+P|CPAs must comply with how many CPD units?|120|60|15|240
+P|CPD units required to renew a CPA license|15|120|30|65
+P|Exemption from CPD renewal units applies at age|65|60|55|70
+P|Accreditation for public practice needs at least|three years of experience|one year of experience|five years of experience|a master’s degree
+P|The SEC will not register a|corporation organized for public accountancy|partnership of CPAs|single practitioner|nonprofit foundation
+P|Who appoints the BOA chair and members?|The President of the Philippines|The PRC chairperson|The SEC|The Senate
+P|GACPA refers to practice in|government|commerce and industry|education|public accountancy
+P|ACPACI refers to practice in|commerce and industry|government|public accountancy|academe
+S|The FRSC replaced the|ASC|IASC|SIC|PIC
+S|The FRSC was renamed FSRSC through BOA Resolution No. 44 in|September 2022|November 2021|October 2002|January 2005
+S|PFRSs comprise PFRSs, PASs and|Interpretations|The Tax Code|The GAAP rulebook|Audit opinions
+S|With no specific standard, the first reference is|PAS, PFRS and Interpretations|management judgment|other standard-setters|industry practice
+S|The Philippine Interpretations Committee was formed in|August 2006|June 1973|October 2002|November 2021
+S|The FSRSC chairman named in the deck is|Mr. Wilson P. Tan|Dr. Noe Quintanilla|Mr. Samuel B. Padilla|Ms. Lyn I. Javier
+S|The FRSC was created by the PRC upon recommendation of the|BOA|SEC|BSP|BIR
+S|Establishing GAAP is described as a|political process|purely scientific process|random process|court-ordered process
+O|The IASC was formed in|June 1973|October 2002|November 2021|January 2005
+O|The IASB replaced the|IASC|FASB|IFAC|IOSCO
+O|The IASB publishes standards called|IFRS|PFRS|ISA|SEC rules
+O|Which was NOT among the ten original IASB jurisdictions?|India|Australia|Mexico|The Netherlands
+O|The correct order of the IASB standard-setting process is|research, discussion paper, exposure draft, standard|exposure draft, research, standard, discussion paper|standard, research, exposure draft, discussion paper|discussion paper, standard, research, exposure draft
+O|The ISSB was announced on 3 November 2021 at|COP26 in Glasgow|the G20 in Rome|Davos|COP15 in Montreal
+O|The ISSB’s standards focus mainly on the needs of|investors and financial markets|employees|the general public|tax authorities
+O|IFRIC replaced the|Standing Interpretations Committee (SIC)|IFRS Advisory Council|PIC|Norwalk Group
+O|The IFRS Advisory Council was formerly the|Standards Advisory Council (SAC)|Standing Interpretations Committee|Accounting Standards Council|Interpretations Committee
+O|IFAC is a|non-profit, non-governmental, non-political body of accountancy bodies|government regulator of securities|standard-setter for US GAAP|committee of audit partners only
+O|IOSCO is an international body of|securities commissions|accountancy bodies|central banks|tax authorities
+O|The Philippine member of IOSCO is the|SEC|BSP|BOA|COA
+O|The Norwalk Agreement (October 2002) was between|FASB and IASB|IASB and IFAC|FSRSC and BOA|SEC and IOSCO
+O|The Norwalk Agreement aimed at converging|U.S. GAAP and IFRS|PFRS and tax rules|ISSB and IFAC standards|IAS and SIC
+O|IFRSs are generally described as|principles based|rules based|tax based|cash based
+O|The Philippines became fully IFRS-compliant effective|January 2005|June 1973|October 2002|September 2022
+O|After a discussion document, the IASB due process publishes an|exposure draft|final standard|advisory council|basis for dissent
+O|IFRS consists of IFRS Accounting Standards, IFRS for SMEs and|IFRS Sustainability Disclosure Standards|U.S. GAAP|Tax Standards|Audit Standards
+O|The IASB must consult which body before adding major projects?|IFRS Advisory Council|IFAC|IOSCO|PIC
+O|IFRIC is composed mostly of|technical partners in audit firms|government officials|university deans|bankers
+O|IFAC’s mission is to enhance the profession to give services of|consistently high quality in the public interest|lowest cost to clients|exclusive access to members|maximum profit to firms
+O|Why must entities follow uniform reporting standards?|Otherwise financial statements would be misleading|To reduce audit fees|To raise corporate taxes|To avoid using estimates
+O|Standard-setting is described as a democratic process because|a majority of practicing accountants must agree|voters elect the IASB|the President signs each standard|clients vote on standards
+O|“Generally acceptable” means set by an authoritative body or|proven useful through practice over time|approved by clients|taught in school|approved by banks
+O|Which are expense (not revenue) recognition principles?|Matching, systematic allocation, immediate recognition|Realization, accrual, prudence|Going concern, separate entity, time period|Materiality, consistency, articulation`;
+const Q=RAW.split("\n").map(l=>{const p=l.split("|");return{c:p[0],q:p[1],a:p[2],o:p.slice(2)}});
+const $=id=>document.getElementById(id);
+let deck=[],i=0,sc=0,done=false,cat="*",miss=[];
+const sel=$("cat");sel.innerHTML='<option value="*">All topics ('+Q.length+')</option>'+Object.keys(CATS).map(k=>'<option value="'+k+'">'+CATS[k]+' ('+Q.filter(x=>x.c==k).length+')</option>').join("");
+function sh(a){for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function build(){deck=sh(Q.filter(x=>cat=="*"||x.c==cat)).map(x=>({...x,o:sh([...x.o])}));i=0;sc=0;miss=[];render()}
+function render(){
+ done=false;$("nx").hidden=true;$("fb").textContent="";$("opts").innerHTML="";
+ $("pb").style.width=(i/deck.length*100)+"%";$("sc").textContent="Score "+sc+" / "+i;
+ if(i>=deck.length){$("pos").textContent="Finished";$("tag").textContent="";
+  const pct=Math.round(sc/deck.length*100);
+  $("qt").innerHTML='<div class="res"><div class="big">'+sc+' / '+deck.length+' ('+pct+'%)</div><p>'+(pct>=90?"Excellent.":pct>=75?"Solid. Review the misses below.":"Keep going: review the misses and retry.")+'</p><button id="r1">New round (S)</button>'+(miss.length?'<button id="r2">Retry missed ('+miss.length+')</button>':'')+'<div class="rv" id="rv"></div></div>';
+  const rv=$("rv");miss.forEach(m=>{const d=document.createElement("div");d.append(m.q+" → ");const e=document.createElement("em");e.textContent=m.a;d.append(e);rv.append(d)});
+  $("r1").onclick=build;if($("r2"))$("r2").onclick=()=>{deck=sh(miss.map(m=>({...m,o:sh([...m.o])})));i=0;sc=0;miss=[];render()};return}
+ const x=deck[i];$("pos").textContent="Question "+(i+1)+" of "+deck.length;$("tag").textContent=CATS[x.c];$("qt").textContent=x.q;
+ x.o.forEach((t,n)=>{const b=document.createElement("button");b.className="o";const l=document.createElement("b");l.textContent="ABCD"[n];const s=document.createElement("span");s.textContent=t;b.append(l,s);b.onclick=()=>pick(n);$("opts").append(b)})}
+function pick(n){
+ if(done||i>=deck.length)return;done=true;const x=deck[i],bs=[...$("opts").children];
+ bs.forEach((b,k)=>{b.disabled=true;if(x.o[k]==x.a)b.classList.add("ok")});
+ if(x.o[n]==x.a){sc++;$("fb").textContent="Correct."}else{bs[n].classList.add("bad");miss.push(x);$("fb").textContent="Not quite. The answer is highlighted."}
+ $("sc").textContent="Score "+sc+" / "+(i+1);$("nx").hidden=false;$("nx").textContent=i+1>=deck.length?"See results (Enter)":"Next (Enter)"}
+function next(){if(done){i++;render()}}
+$("nx").onclick=next;$("rs").onclick=build;
+sel.onchange=()=>{cat=sel.value;build();sel.blur()};
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName=="SELECT")return;
+ const k=e.key.toLowerCase(),n="1234".indexOf(k)>=0?"1234".indexOf(k):"abcd".indexOf(k);
+ if(n>=0&&n<4&&i<deck.length){pick(n)}
+ else if(k=="enter"||k==" "){if(done){e.preventDefault();next()}}
+ else if(k=="s"){build()}
+ else if(k=="t"){const c=["*",...Object.keys(CATS)];cat=c[(c.indexOf(cat)+1)%c.length];sel.value=cat;build()}});
+build();
+</script></body></html>

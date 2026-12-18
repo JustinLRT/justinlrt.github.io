@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>BAINTE1X Final Exam Quiz</title>
+<style>
+:root{--bg:#f3f2ee;--fg:#23252b;--mut:#7a7d86;--card:#fbfaf8;--bd:#e3e1da;--ac:#5a74d6;--acf:#fff;--ok:#3f9e72;--bad:#d4685f;--hint:#b07a1f;--sh:0 6px 24px rgba(30,35,60,.07);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161b;--fg:#e6e8ee;--mut:#8f94a1;--card:#1c1f26;--bd:#2c303a;--ac:#8ea6ff;--acf:#10131c;--ok:#6cc7a0;--bad:#ef8f86;--hint:#e5b660;--sh:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161b;--fg:#e6e8ee;--mut:#8f94a1;--card:#1c1f26;--bd:#2c303a;--ac:#8ea6ff;--acf:#10131c;--ok:#6cc7a0;--bad:#ef8f86;--hint:#e5b660;--sh:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.ttl{font-weight:700;font-size:18px}.mut{color:var(--mut);font-size:13px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:5px 11px;font-size:13px;margin-left:6px}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--bd);display:inline-block;transition:.2s}.dots span.on{background:var(--hint)}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:10px 14px;transition:.15s}
+button.p{background:var(--ac);color:var(--acf);border-color:var(--ac)}button:disabled{opacity:.5;cursor:default}
+button.chip.pw:not(:disabled){border-color:var(--hint);color:var(--hint);cursor:pointer}
+.bar{height:5px;background:var(--bd);border-radius:3px;overflow:hidden;margin:12px 0 0}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:3px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:11px;font-size:14px;color:var(--mut)}.seg button.on{background:var(--ac);color:var(--acf)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:var(--sh);margin:12px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:99px;padding:2px 9px;margin:0 6px 8px 0;color:var(--mut)}
+.q{font-size:17px;font-weight:600;margin:6px 0 12px}
+.dt{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin:4px 0 10px;font-size:13px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}.dt td,.dt th,.card>table td{padding:4px 6px;border-bottom:1px solid var(--bd);text-align:left;font-weight:400}.dt th{color:var(--mut);font-size:12px}.dt tr:last-child td{border:0}
+.n,.dt th:not(:first-child){text-align:right!important;white-space:nowrap}.dt p,.dt ol{margin:6px 2px;font-size:13px}.dt ol{padding-left:20px}.dt li{margin:3px 0}
+.o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:14px;border:1.5px solid var(--bd)}
+.o:hover:not(:disabled){border-color:var(--ac);transform:translateY(-1px)}
+.o b{width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;flex:none;color:var(--mut)}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.o.ok b{background:var(--ok);color:var(--acf)}
+.o.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}.o.bad b{background:var(--bad);color:var(--acf)}
+.o.dim{opacity:.55}.o:disabled{cursor:default}
+@keyframes pop{0%{transform:scale(1)}35%{transform:translateY(-12px) scale(1.03)}65%{transform:translateY(0) scale(.99)}100%{transform:scale(1)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.o.pop{animation:pop .5s ease;opacity:1}.o.shake{animation:shake .4s;opacity:1}
+@media(prefers-reduced-motion:reduce){.o.pop,.o.shake{animation:none}}
+.hint{color:var(--hint);border-left:3px solid var(--hint);padding:6px 10px;margin-top:12px;font-size:15px}
+.fb{margin-top:12px;font-weight:600;font-size:15px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.row .sp{flex:1}
+.grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}.grid b{width:23px;height:23px;font-size:10px;font-weight:400;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--bd);cursor:pointer;color:var(--mut)}
+.grid b.c{background:var(--ok);color:var(--acf);border-color:var(--ok)}.grid b.w{background:var(--bad);color:var(--acf);border-color:var(--bad)}.grid b.cur{outline:2px solid var(--ac)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;transition:.25s;pointer-events:none;z-index:9;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+.grid b.y{background:#f2d34b;color:#3a2d00;border-color:#f2d34b;box-shadow:0 0 8px 2px rgba(242,211,75,.65)}
+.sol{background:var(--bg);border:1px solid var(--bd);border-left:3px solid #f2d34b;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}.sol .ttl2{font-weight:700;margin-bottom:4px}.sol ol{margin:4px 0;padding-left:20px}.sol li{margin:5px 0}.sol .ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}
+input{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+.nt{background:var(--bg);border:1px dashed var(--bd);border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px}.nt .nr{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.nt .nr button{padding:0 8px;border:0;background:none;color:var(--mut)}.nrow{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}.nrow input{padding:8px;font-size:14px;min-width:0}.nrow #nl{flex:1.4 1 120px}.nrow #nv{flex:1 1 90px}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const TOP=["Accounting Environment & Framework","Analyzing Transactions","Accounting for Service Business","Adjusting Entries & Worksheet","FS Presentation, Closing & Reversing","Merchandising Operations","Special Journals","Manufacturing Operations","Payroll Accounting"];
+const WK=["1-2","3","4","5","6","8-9","10","11-12","13"];
+const Q=[],T=(t,q,o,h)=>Q.push({t,q,o,h,k:"T"});
+// Topic 0
+T(0,"Under the 2018 Conceptual Framework, the fundamental qualitative characteristics are:",["Relevance and faithful representation","Comparability and verifiability","Timeliness and understandability","Materiality and prudence"],"Enhancing ones are comparability, verifiability, timeliness, understandability.");
+T(0,"Information whose omission or misstatement could influence users’ decisions is described as:",["Material","Verifiable","Neutral","Timely"],"It is an entity-specific aspect of relevance.");
+T(0,"Which is NOT an element of financial statements under the Conceptual Framework?",["Comprehensive income","Assets","Equity","Expenses"],"Elements: assets, liabilities, equity, income, expenses.");
+T(0,"Depreciating equipment over its useful life instead of its liquidation value rests mainly on:",["Going concern","Accounting entity","Monetary unit","Periodicity"],"Assumes the business will continue operating.");
+T(0,"Under accrual basis accounting, revenue is recognized when:",["The performance obligation is satisfied, regardless of cash receipt","Cash is received","The contract is signed","The invoice is paid in full"],"Think PFRS 15 and the effects of transactions in the period they occur.");
+T(0,"Cash received in advance for services to be rendered next year is, at receipt, a:",["Liability","Income","Equity","Asset (non-cash)"],"The entity still owes performance.");
+T(0,"Which enhancing characteristic means different knowledgeable observers could agree a depiction is faithful?",["Verifiability","Comparability","Timeliness","Understandability"],"Direct or indirect verification.");
+// Topic 1
+T(1,"Which transaction decreases both an asset and a liability?",["Payment of accounts payable in cash","Purchase of supplies on account","Collection of accounts receivable","Owner withdrawal"],"Cash goes down, and so does what is owed.");
+T(1,"Which error would NOT cause the trial balance to be out of balance?",["Debiting the wrong asset account for a purchase","Omitting the posting of one side of an entry","Posting a debit twice","Transposition on one side only"],"Which error keeps total debits equal to total credits?");
+T(1,"Which transaction changes total assets without changing total liabilities plus equity?",["Collection of accounts receivable","Owner investment of cash","Service rendered on account","Payment of salaries"],"One asset swaps for another.");
+T(1,"Which transaction decreases owner’s equity but NOT net income?",["Owner’s withdrawal","Payment of rent","Depreciation","Accrued salaries"],"It hits Drawings, not an expense account.");
+T(1,"Which account normally has a credit balance?",["Accumulated Depreciation","Drawings","Rent Expense","Supplies"],"Contra-asset.");
+T(1,"Recognizing previously unearned revenue as earned is recorded by:",["Debit Unearned Revenue; Credit Service Revenue","Debit Cash; Credit Service Revenue","Debit Service Revenue; Credit Unearned Revenue","Debit Accounts Receivable; Credit Unearned Revenue"],"Liability decreases, revenue increases.");
+// Topic 2
+T(2,"Which is a temporary account?",["Drawings","Accumulated Depreciation","Prepaid Insurance","Owner’s Capital"],"Closed to capital at period-end.");
+T(2,"Cash collected from a customer for services previously billed is recorded by crediting:",["Accounts Receivable","Service Revenue","Unearned Revenue","Cash"],"Revenue was already recognized.");
+T(2,"Which is the correct sequence of the accounting cycle (early steps)?",["Analyze, journalize, post, unadjusted trial balance, adjust","Journalize, analyze, adjust, post, trial balance","Post, journalize, analyze, trial balance, adjust","Analyze, post, journalize, adjust, trial balance"],"Journal before ledger.");
+T(2,"Under PFRS 15, the first step in revenue recognition is:",["Identify the contract with a customer","Determine the transaction price","Identify performance obligations","Allocate the price"],"The five-step model starts with the agreement.");
+T(2,"A debit to Cash and a credit to Unearned Service Revenue indicates:",["Advance receipt for future services","Collection of a receivable","Services rendered for cash","Owner investment"],"Cash arrives before the work is done.");
+// Topic 3
+T(3,"Failure to record accrued salaries results in:",["Understated expenses and liabilities; overstated net income","Overstated expenses; understated net income","Understated assets and equity","Overstated liabilities only"],"Expense is missing, so profit looks bigger.");
+T(3,"An unadjusted prepaid expense (originally debited to an asset) at year-end causes:",["Overstated assets and net income","Understated assets and net income","Overstated liabilities","Understated equity only"],"The expired portion stays on the balance sheet.");
+T(3,"Which adjusting entry will never involve a future cash flow?",["Depreciation","Accrued revenue","Accrued expense","Unearned revenue"],"Non-cash allocation.");
+T(3,"A net LOSS appears in the worksheet as:",["Credit in Income Statement; debit in Balance Sheet","Debit in Income Statement; credit in Balance Sheet","Debit in both","Credit in both"],"Opposite of net income.");
+T(3,"Failing to adjust for revenue that was earned from an unearned revenue balance results in:",["Understated revenue; overstated liabilities","Overstated revenue; understated liabilities","Understated assets","Overstated net income"],"Liability should have been reduced.");
+T(3,"In a worksheet, Drawings is extended to the:",["Balance Sheet debit column","Income Statement debit column","Balance Sheet credit column","Income Statement credit column"],"Equity account with a debit balance, not an expense.");
+// Topic 4
+T(4,"The correct order of closing entries is:",["Revenues, expenses, Income Summary, Drawings","Drawings, expenses, revenues, Income Summary","Expenses, Drawings, revenues, capital","Income Summary, revenues, expenses, Drawings"],"Close temporary accounts into Income Summary, then to Capital.");
+T(4,"Which accounts appear on the post-closing trial balance?",["Real (permanent) accounts only","Nominal accounts only","All accounts, including Drawings","Income Summary and Capital only"],"Nominal accounts have zero balances.");
+T(4,"Which adjustment is a classic candidate for a reversing entry?",["Accrued salaries","Depreciation","Allowance for doubtful accounts","Prepaid insurance charged to asset"],"Payments that will later be debited to the same expense account.");
+T(4,"Which is NOT a component of a complete set of FS under PAS 1?",["Post-closing trial balance","Statement of cash flows","Statement of changes in equity","Notes"],"It is an internal working paper.");
+T(4,"Which is classified as CURRENT under PAS 1?",["Prepaid insurance covering the next 6 months","Cash restricted for 2 years","Land held for investment","Factory equipment"],"Realized within 12 months after reporting date.");
+T(4,"The Income Summary account after the closing of net income to Capital has:",["A zero balance","A credit balance equal to net income","A debit balance equal to net income","A balance equal to Drawings"],"It is a clearing account.");
+T(4,"Accrued salaries ₱5,000 were reversed; ₱20,000 is paid on the first payday. Salaries Expense in the new period shows:",["₱15,000 debit","₱20,000 debit","₱25,000 debit","₱5,000 credit"],"The reversal credits expense by 5,000.");
+// Topic 5
+T(5,"Under the periodic system, purchases of merchandise are debited to:",["Purchases","Merchandise Inventory","Cost of Goods Sold","Freight-in"],"Inventory is only updated at period-end.");
+T(5,"Freight on purchases under FOB shipping point is recorded as:",["Freight-in (part of cost of goods purchased)","Delivery expense","Freight-out","Reduction of sales"],"Buyer bears it and it is inventoriable.");
+T(5,"Under the net method, purchase discounts not taken are recorded in:",["Purchase Discounts Lost (expense)","Purchases","Other income","Purchase Returns"],"A cost of poor cash management.");
+T(5,"Net sales is computed as sales less:",["Sales returns, allowances and discounts","Cost of goods sold","Freight-out","Operating expenses"],"All contra-revenue items.");
+T(5,"Cost of goods available for sale equals:",["Beginning inventory + net purchases + freight-in","Beginning inventory + purchases − ending inventory","Net purchases − freight-in","Purchases + ending inventory"],"Before ending inventory is subtracted.");
+T(5,"Under a perpetual system, a customer return of resalable goods requires:",["Two entries: one for sales and one for the cost","One entry only: debit Sales Returns","One entry: debit Cost of Goods Sold","No entry"],"Revenue side and inventory side.");
+T(5,"Failing to take a 2/10, n/30 discount is equivalent to paying annual interest of about:",["37%","2%","18%","24%"],"2/98 × 360/20.");
+T(5,"Overstating ending inventory by ₱25,000 in Year 1 (periodic system, not corrected) will:",["Overstate Year 1 net income and understate Year 2 net income","Understate both years","Overstate both years","Affect only Year 1"],"The error reverses in the next period.");
+T(5,"Under the periodic system, COGS is determined:",["After a physical count at period-end","With each sale","By the sales journal","From the purchase returns account"],"No continuous inventory records.");
+// Topic 6
+T(6,"Sales of merchandise on account are recorded in the:",["Sales journal","Cash receipts journal","General journal","Purchases journal"],"Special journal for credit sales.");
+T(6,"The Accounts Receivable controlling account in the general ledger is updated from:",["Totals of the special journals at month-end","Each entry daily","The trial balance","Customer statements"],"Subsidiary ledger gets daily posting; controlling account gets totals.");
+T(6,"The purchase of office supplies on account is usually recorded in the:",["General journal","Purchases journal","Sales journal","Cash disbursements journal"],"The purchases journal covers merchandise only.");
+T(6,"A check mark in the posting reference of the AR credit column of the cash receipts journal means:",["Posted to the subsidiary ledger","Posted to the general ledger","Entry is wrong","Entry is reversed"],"Individual customer accounts.");
+// Topic 7
+T(7,"Prime cost consists of:",["Direct materials and direct labor","Direct labor and factory overhead","Direct materials and factory overhead","Indirect materials and indirect labor"],"The direct costs.");
+T(7,"Conversion cost consists of:",["Direct labor and factory overhead","Direct materials and direct labor","Direct materials and factory overhead","All manufacturing costs"],"Costs to convert raw materials into finished goods.");
+T(7,"Which is NOT a product cost?",["Sales commissions","Factory supervisor salary","Indirect materials","Depreciation of factory machinery"],"Period cost.");
+T(7,"Cost of goods manufactured equals:",["Total manufacturing cost + beginning WIP − ending WIP","Total manufacturing cost + ending WIP − beginning WIP","Prime cost + conversion cost","Beginning FG + COGS − ending FG"],"WIP adjusts total cost to completed units.");
+T(7,"Idle time of factory workers is treated as:",["Factory overhead","Direct labor","Selling expense","Administrative expense"],"It cannot be traced to specific products.");
+T(7,"Overapplied overhead means:",["Applied overhead exceeds actual overhead","Actual overhead exceeds applied overhead","Overhead rate is zero","Overhead is understated in COGS"],"Typically closed to COGS with a credit.");
+T(7,"Which items are included in direct materials used?",["Beginning RM + purchases + freight-in − purchase returns − ending RM","Beginning RM + purchases − ending WIP","Purchases only","Raw materials + finished goods"],"Do not include WIP or FG.");
+// Topic 8
+T(8,"Which is NOT an expense of the employer?",["Withholding tax on compensation","Employer share of SSS","Employer share of PhilHealth","Employer share of Pag-IBIG"],"It is withheld from employees, not paid by the employer.");
+T(8,"The employer’s share of mandatory government contributions is debited to:",["Payroll tax / employer contributions expense","Salaries payable","Withholding tax payable","Employees’ deductions"],"Employer cost.");
+// ---- computation cases: shared data, several questions each (professor style) ----
+const X=h=>`<div class="dt">${h}</div>`;
+const tbl=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map((c,j)=>`<td${j?' class="n"':""}>${typeof c=="number"?c.toLocaleString("en-PH"):c}</td>`).join("")}</tr>`).join("")}</table>`;
+let CS=0;const K=(t,d,it)=>{CS++;it.forEach(([q,a,h,e])=>Q.push({t,q,a,h,d,e,k:"P",c:CS}))};
+K(1,X(tbl(["","Jan 1","Dec 31"],[["Total assets",640000,910000],["Total liabilities",235000,310000]])+"<p>During the year the owner invested an additional ₱120,000 and withdrew ₱85,000.</p>"),[
+["Owner’s capital at the beginning of the year?",405000,"Capital = assets − liabilities."],
+["Owner’s capital at the end of the year?",600000,"Same formula, Dec 31 column."],
+["Net income for the year?",160000,"Change in capital = investments − drawings + net income."],
+["Total expenses were ₱940,000. Total revenue for the year?",1100000,"Revenue = expenses + net income."]]);
+K(1,X(tbl(["","Jan 1","Dec 31"],[["Accounts receivable",62000,85000],["Accounts payable",40000,28000]])+"<p>Service revenue for the year ₱700,000. Expenses incurred for the year, all on account: ₱410,000.</p>"),[
+["Cash collected from customers?",677000,"Collections = revenue − increase in AR."],
+["Cash paid to suppliers for expenses?",422000,"Payments = expenses + decrease in AP."],
+["Net cash provided by operations?",255000,"Collections − payments.",1]]);
+K(2,X(tbl(["","Jan 1","Dec 31"],[["Supplies on hand",14000,6500],["Prepaid rent",30000,18000],["Unearned service revenue",22000,35000]])+"<p>During the year: supplies purchased ₱41,000; rent paid in cash ₱96,000; cash received from clients ₱520,000 (including advances); salaries ₱240,000; utilities ₱61,500. Owner’s capital on Jan 1 ₱300,000; additional investment ₱40,000; drawings ₱55,000.</p>"),[
+["Supplies expense for the year?",48500,"Beginning + purchases − ending."],
+["Rent expense for the year?",108000,"Beginning prepaid + payments − ending prepaid."],
+["Service revenue earned for the year?",507000,"Cash received − increase in unearned revenue."],
+["Net income for the year?",49000,"Revenue less supplies, rent, salaries and utilities.",1],
+["Owner’s capital on Dec 31?",334000,"Beginning + investment + net income − drawings."]]);
+K(3,X(tbl(["Account","Unadjusted","Additional info"],[["Prepaid insurance",48000,"1-year policy taken Aug 1"],["Office supplies",26000,"Count at Dec 31: ₱9,200"],["Equipment",600000,"Residual ₱60,000; 6-yr life; bought Jan 2"],["Note receivable",150000,"8%, dated Oct 1"],["Salaries","—","4 unpaid days at ₱7,500 per day"]])),[
+["Insurance expense for the year?",20000,"Annual premium × months elapsed ÷ 12."],
+["Supplies expense for the year?",16800,"Recorded balance − supplies still on hand."],
+["Depreciation expense for the year?",90000,"(Cost − residual) ÷ life. Bought Jan 2, so a full year."],
+["Interest income accrued at Dec 31?",3000,"Principal × rate × 3/12."],
+["Net DECREASE in net income from all five adjustments?",153800,"Expenses reduce net income; accrued interest increases it.",1]]);
+K(3,X(tbl(["Worksheet columns","Debit","Credit"],[["Income statement",468000,735000],["Balance sheet (before net income)",1190000,"?"]])+"<p>Unadjusted balances: Prepaid rent ₱84,000 Dr (₱21,000 expired); Unearned revenue ₱56,000 Cr (₱38,500 earned); Salaries expense ₱175,000 Dr (₱24,500 accrued).</p>"),[
+["Net income per worksheet?",267000,"Credit total − debit total of the income statement columns."],
+["Balance sheet CREDIT column total before net income?",923000,"After net income is added, both balance sheet columns agree."],
+["Adjusted balance of Prepaid Rent?",63000,"Unadjusted − expired portion."],
+["Adjusted balance of Unearned Revenue?",17500,"Unadjusted − earned portion."],
+["Adjusted balance of Salaries Expense?",199500,"Unadjusted + accrued."]]);
+K(4,X(tbl(["Year-end data",""],[["Owner’s capital, Jan 1",410000],["Additional investment during the year",60000],["Total revenues",980000],["Total expenses",712000],["Drawings",90000]])+"<p>Accrued salaries at year-end ₱28,000, reversed on Jan 1. First payroll of the new year: ₱70,000.</p>"),[
+["Net income for the year?",268000,"Revenues − expenses."],
+["Owner’s capital after closing entries?",648000,"Beginning + investment + net income − drawings."],
+["Salaries expense recognized in the new year after the reversal?",42000,"Payment less the reversed accrual."]]);
+K(5,X(tbl(["Periodic system","Amount"],[["Merchandise inventory, Jan 1",186000],["Merchandise inventory, Dec 31",214500],["Purchases",1240000],["Purchase returns and allowances",38000],["Purchase discounts",21600],["Freight-in",17400],["Sales",1960000],["Sales returns",52000],["Sales discounts",27500],["Selling expenses",215000],["Freight-out",29000],["Administrative expenses",168000]])),[
+["Net purchases?",1180400,"Purchases − returns − discounts."],
+["Total cost of goods available for sale?",1383800,"Beginning inventory + net purchases + freight-in."],
+["Cost of goods sold?",1169300,"Goods available − ending inventory.",1],
+["Net sales?",1880500,"Sales − returns − sales discounts."],
+["Gross profit?",711200,"Net sales − cost of goods sold."],
+["Net income?",299200,"Freight-out is a selling cost."]]);
+K(5,X(tbl(["Perpetual system, 40% mark-up on cost","Amount"],[["Merchandise inventory, beginning",90000],["Merchandise inventory, ending",118000],["Purchases on account (terms 2/10, n/30)",560000],["Returned to suppliers before payment",40000],["Freight-in",12000]])+"<p>All purchases (net of returns) were paid within the discount period. All sales were on 30-day credit. Collections for the month ₱580,000; beginning accounts receivable ₱70,000.</p>"),[
+["Net cost of merchandise purchased?",521600,"(Purchases − returns) less the 2% discount, plus freight-in."],
+["Cost of goods sold?",493600,"Beginning + net cost purchased − ending."],
+["Total sales for the month?",691040,"Sales = cost × 1.40."],
+["Gross profit for the month?",197440,"Mark-up is 40% of cost.",1],
+["Accounts receivable at month-end?",181040,"Beginning AR + credit sales − collections."]]);
+K(7,X(tbl(["","Oct 31","Oct 1"],[["Finished goods inventory",58500,64000],["WIP inventory",71300,92000],["Raw materials inventory",54200,83000]]))+X(tbl(["Other given cost data",""],[["Freight-in",3400],["Raw materials purchases",410000],["Purchase returns and allowances",11600],["Purchase discounts",2800],["Direct labor",265000],["Manufacturing overhead",138000],["Selling expense",22700],["Administrative expenses",48000],["Sales revenue",1420000]])),[
+["Direct materials used?",427800,"Beginning RM + net purchases (with freight-in) − ending RM."],
+["Total prime cost?",692800,"Direct materials used + direct labor."],
+["Total conversion cost?",403000,"Direct labor + manufacturing overhead."],
+["Total manufacturing costs?",830800,"DM used + DL + overhead."],
+["Total cost of goods manufactured?",851500,"Add beginning WIP, subtract ending WIP.",1],
+["Cost of goods sold?",857000,"Beginning FG + COGM − ending FG."],
+["Net income?",492300,"Sales − COGS − selling − administrative.",1]]);
+K(7,X(tbl(["Beginning inventories","Amount"],[["Raw materials",70000],["Work in process",120000],["Finished goods",95000]])+`<ol><li>Raw materials purchased ₱360,000: ₱100,000 paid in cash, the rest on account.</li><li>Raw materials issued to production ₱250,000, of which 85% is direct materials.</li><li>Payroll: ₱140,000 direct labor; ₱30,000 indirect labor; ₱55,000 marketing; ₱72,000 administrative.</li><li>Accrued: electricity ₱18,000; rent, taxes and permits ₱12,000. Allocation: 60% factory, 15% marketing, 25% administrative.</li><li>Depreciation: ₱9,000 factory plant; ₱4,000 administrative furniture.</li><li>Expired insurance ₱20,000, allocated like item 4.</li><li>Actual costing: all manufacturing overhead is charged to production.</li><li>End of month: WIP ₱110,000; unsold finished goods ₱130,000.</li></ol>`),[
+["Total manufacturing overhead?",106500,"Indirect materials + indirect labor + factory share of items 4 and 6 + factory depreciation."],
+["Total manufacturing costs?",459000,"Direct materials issued + direct labor + overhead.",1],
+["Cost of goods manufactured?",469000,"Add beginning WIP, subtract ending WIP."],
+["Cost of goods sold?",434000,"Beginning FG + COGM − ending FG."]]);
+// ---- build options: A-D shuffled + E "Some other amount" for computations ----
+function mk(x){const a=x.a,r=a>=100000?100:a>=1000?50:1,sp=Math.max(2,a*.04),set=new Set(x.e?[]:[a]);
+[1,-1,2,-2,3,-3,1.5,-1.5,4,-4].sort(()=>Math.random()-.5).forEach(k=>{if(set.size<4){const w=Math.round((a+k*sp)/r)*r;if(w>0&&w!=a)set.add(w)}});
+const L=[...set].map(v=>({s:"₱"+v.toLocaleString("en-PH"),c:v==a})).sort(()=>Math.random()-.5);L.push({s:"Some other amount",c:!!x.e});x.o=L}
+Q.sort((x,y)=>x.t-y.t);
+const SOL=[
+"Use the Jan 1 column: assets ₱640,000 and liabilities ₱235,000.|Capital = Assets − Liabilities.|₱640,000 − ₱235,000 = ₱405,000.",
+"Use the Dec 31 column: assets ₱910,000 and liabilities ₱310,000.|Capital = Assets − Liabilities.|₱910,000 − ₱310,000 = ₱600,000.",
+"Change in capital = ending ₱600,000 − beginning ₱405,000 = ₱195,000.|That change came from: + investment ₱120,000, − withdrawals ₱85,000, + net income (the unknown).|₱195,000 = ₱120,000 − ₱85,000 + NI, so ₱195,000 = ₱35,000 + NI.|NI = ₱195,000 − ₱35,000 = ₱160,000.",
+"Net income from the previous item is ₱160,000; expenses are ₱940,000.|Revenue − Expenses = Net income, so Revenue = Expenses + Net income.|₱940,000 + ₱160,000 = ₱1,100,000.",
+"Start with revenue of ₱700,000.|AR rose from ₱62,000 to ₱85,000, an increase of ₱23,000. That part was billed but not yet collected.|Collections = Revenue − increase in AR = ₱700,000 − ₱23,000 = ₱677,000.",
+"Start with expenses incurred of ₱410,000 (all on account).|AP fell from ₱40,000 to ₱28,000, a decrease of ₱12,000. You also paid down old payables.|Cash paid = Expenses + decrease in AP = ₱410,000 + ₱12,000 = ₱422,000.",
+"Cash collected from customers (item 1 of this case) = ₱677,000.|Cash paid to suppliers (item 2) = ₱422,000.|Net cash from operations = ₱677,000 − ₱422,000 = ₱255,000.",
+"Supplies available for use = beginning ₱14,000 + purchases ₱41,000 = ₱55,000.|Subtract supplies still on hand at Dec 31: ₱6,500.|Supplies used (the expense) = ₱55,000 − ₱6,500 = ₱48,500.",
+"Prepaid rent available = beginning ₱30,000 + rent paid ₱96,000 = ₱126,000.|Subtract prepaid rent remaining at Dec 31: ₱18,000.|Rent expense = ₱126,000 − ₱18,000 = ₱108,000.",
+"Cash received from clients is ₱520,000, and it includes advance payments.|Unearned revenue rose from ₱22,000 to ₱35,000, an increase of ₱13,000. That ₱13,000 was received but not yet earned.|Revenue earned = ₱520,000 − ₱13,000 = ₱507,000.",
+"Revenue earned (previous item) = ₱507,000.|Total expenses: supplies ₱48,500 + rent ₱108,000 + salaries ₱240,000 + utilities ₱61,500 = ₱458,000.|Net income = ₱507,000 − ₱458,000 = ₱49,000.",
+"Beginning capital ₱300,000 + additional investment ₱40,000 = ₱340,000.|Add net income ₱49,000 (previous items) to get ₱389,000.|Subtract drawings ₱55,000 to get ₱334,000.",
+"Annual premium ₱48,000 ÷ 12 months = ₱4,000 per month.|The policy started Aug 1, so by Dec 31 five months have expired (Aug, Sep, Oct, Nov, Dec).|₱4,000 × 5 = ₱20,000.",
+"The Office Supplies account (unadjusted) shows ₱26,000.|The count at Dec 31 shows ₱9,200 remaining.|Supplies used = ₱26,000 − ₱9,200 = ₱16,800.",
+"Depreciable amount = cost ₱600,000 − residual ₱60,000 = ₱540,000.|Divide by the 6-year life: ₱540,000 ÷ 6 = ₱90,000 per year.|The equipment was bought Jan 2, so a full year is charged: ₱90,000.",
+"Annual interest = principal ₱150,000 × 8% = ₱12,000.|The note is dated Oct 1, so 3 months have passed by Dec 31 (Oct, Nov, Dec).|₱12,000 × 3/12 = ₱3,000.",
+"Expenses recorded: insurance ₱20,000 + supplies ₱16,800 + depreciation ₱90,000 + accrued salaries (4 days × ₱7,500 = ₱30,000) = ₱156,800.|Income recorded: accrued interest ₱3,000.|Net effect on net income = ₱3,000 − ₱156,800 = −₱153,800, which is a decrease of ₱153,800.",
+"Income statement credits (revenue) ₱735,000 − debits (expenses) ₱468,000 = ₱267,000.|Credits are bigger, so the result is a net income.",
+"The balance sheet debit column is ₱1,190,000.|Net income of ₱267,000 (previous item) gets added to the credit column so both columns agree.|Credit column before NI + ₱267,000 = ₱1,190,000, so ₱1,190,000 − ₱267,000 = ₱923,000.",
+"Unadjusted Prepaid Rent is ₱84,000 (debit).|The expired ₱21,000 is credited to Prepaid Rent, so it decreases.|₱84,000 − ₱21,000 = ₱63,000.",
+"Unadjusted Unearned Revenue is ₱56,000 (credit).|The earned ₱38,500 is debited to Unearned Revenue, so it decreases.|₱56,000 − ₱38,500 = ₱17,500.",
+"Unadjusted Salaries Expense is ₱175,000 (debit).|The accrued ₱24,500 is debited to Salaries Expense, so it increases.|₱175,000 + ₱24,500 = ₱199,500.",
+"Total revenues are ₱980,000 and total expenses are ₱712,000.|Net income = Revenues − Expenses.|₱980,000 − ₱712,000 = ₱268,000.",
+"Beginning capital ₱410,000 + additional investment ₱60,000 = ₱470,000.|Add net income ₱268,000 (previous item) to get ₱738,000.|Subtract drawings ₱90,000 to get ₱648,000.",
+"On Jan 1 the reversing entry credits Salaries Expense ₱28,000, which undoes the year-end accrual.|The first payroll of ₱70,000 is debited to Salaries Expense.|Net expense = ₱70,000 − ₱28,000 = ₱42,000, the part actually earned in the new year.",
+"Start with purchases of ₱1,240,000.|Subtract purchase returns and allowances ₱38,000 and purchase discounts ₱21,600 (together ₱59,600).|₱1,240,000 − ₱59,600 = ₱1,180,400.",
+"Net purchases ₱1,180,400 + freight-in ₱17,400 = cost of goods purchased ₱1,197,800.|Add beginning inventory (Jan 1) of ₱186,000.|₱1,197,800 + ₱186,000 = ₱1,383,800.",
+"Goods available for sale (previous item) = ₱1,383,800.|Subtract ending inventory (Dec 31) of ₱214,500.|₱1,383,800 − ₱214,500 = ₱1,169,300.",
+"Start with sales of ₱1,960,000.|Subtract sales returns ₱52,000 and sales discounts ₱27,500 (together ₱79,500).|₱1,960,000 − ₱79,500 = ₱1,880,500.",
+"Net sales (₱1,880,500) − cost of goods sold (₱1,169,300) = ₱711,200.",
+"Gross profit (previous item) = ₱711,200.|Operating expenses: selling ₱215,000 + freight-out ₱29,000 (a selling cost) + administrative ₱168,000 = ₱412,000.|₱711,200 − ₱412,000 = ₱299,200.",
+"Purchases ₱560,000 − returns ₱40,000 = ₱520,000 actually bought.|Paid within the discount period, so take 2%: ₱520,000 × 2% = ₱10,400.|Net purchases = ₱520,000 − ₱10,400 = ₱509,600.|Add freight-in ₱12,000 to get ₱521,600.",
+"Beginning inventory ₱90,000 + net cost of purchases ₱521,600 = ₱611,600 available.|Subtract ending inventory ₱118,000.|₱611,600 − ₱118,000 = ₱493,600.",
+"The mark-up is 40% of cost, so selling price = cost × 140%.|Cost of goods sold (previous item) = ₱493,600.|₱493,600 × 1.40 = ₱691,040.",
+"Gross profit = sales − cost of goods sold = ₱691,040 − ₱493,600 = ₱197,440.|Check: 40% × ₱493,600 = ₱197,440.",
+"Beginning AR ₱70,000 + credit sales ₱691,040 = ₱761,040.|Subtract collections of ₱580,000.|₱761,040 − ₱580,000 = ₱181,040.",
+"Net raw materials purchased: ₱410,000 − returns ₱11,600 − discounts ₱2,800 + freight-in ₱3,400 = ₱399,000.|Beginning RM (Oct 1) ₱83,000 + ₱399,000 = ₱482,000 available.|Subtract ending RM (Oct 31) ₱54,200: ₱482,000 − ₱54,200 = ₱427,800.",
+"Prime cost = direct materials + direct labor.|Direct materials used (previous item) = ₱427,800; direct labor = ₱265,000.|₱427,800 + ₱265,000 = ₱692,800.",
+"Conversion cost = direct labor + manufacturing overhead.|₱265,000 + ₱138,000 = ₱403,000.",
+"Total manufacturing costs = direct materials used + direct labor + overhead.|₱427,800 + ₱265,000 + ₱138,000 = ₱830,800.",
+"Start with total manufacturing costs of ₱830,800.|Add beginning WIP (Oct 1) of ₱92,000 to get ₱922,800.|Subtract ending WIP (Oct 31) of ₱71,300 to get ₱851,500.",
+"Beginning finished goods (Oct 1) ₱64,000 + COGM ₱851,500 = ₱915,500 available for sale.|Subtract ending finished goods (Oct 31) of ₱58,500.|₱915,500 − ₱58,500 = ₱857,000.",
+"Sales ₱1,420,000 − cost of goods sold ₱857,000 = gross profit ₱563,000.|Operating expenses: selling ₱22,700 + administrative ₱48,000 = ₱70,700.|₱563,000 − ₱70,700 = ₱492,300.",
+"Indirect materials = 15% of the ₱250,000 issued (100% − 85% direct) = ₱37,500.|Indirect labor = ₱30,000.|Factory share of item 4: (₱18,000 + ₱12,000) × 60% = ₱18,000.|Factory plant depreciation = ₱9,000.|Factory share of insurance: ₱20,000 × 60% = ₱12,000.|Total: ₱37,500 + ₱30,000 + ₱18,000 + ₱9,000 + ₱12,000 = ₱106,500.|Marketing and administrative items are not product costs, so they are left out.",
+"Direct materials = 85% × ₱250,000 issued = ₱212,500.|Direct labor = ₱140,000.|Overhead (previous item) = ₱106,500.|₱212,500 + ₱140,000 + ₱106,500 = ₱459,000.",
+"Total manufacturing costs ₱459,000 + beginning WIP ₱120,000 = ₱579,000.|Subtract ending WIP ₱110,000.|₱579,000 − ₱110,000 = ₱469,000.",
+"Beginning finished goods ₱95,000 + COGM ₱469,000 = ₱564,000 available for sale.|Subtract unsold finished goods at month-end of ₱130,000.|₱564,000 − ₱130,000 = ₱434,000."];
+Q.filter(x=>x.k=="P").forEach((x,n)=>x.sol=SOL[n]);
+Q.forEach(x=>{if(x.k=="T")x.o=x.o.map((s,j)=>({s,c:j==0})).sort(()=>Math.random()-.5);else mk(x)});
+// ---- game engine ----
+let NT=[],LI=-1,S,i=0,f="A",st=0,pw=0,FIN=0,an=-1,panel=0;const $=id=>document.getElementById(id),A=$("app");
+function init(){NT=[];S=Q.map(()=>({r:null,d:0,ok:0,h:0,hs:0,w:0,rt:0,x:-1,pu:0,v:0,sh:0}));i=0;st=0;pw=0;FIN=0;panel=0;f="A";render()}
+const pts=k=>{const s=S[k];return s.ok?((s.pu||s.h)?0.5:1):0};
+const V=()=>Q.map((_,k)=>k).filter(k=>f=="A"||Q[k].k==f);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2800)}
+function render(){
+const q=Q[i],s=S[i],n=S.filter(x=>x.d).length,sc=S.reduce((a,_,k)=>a+pts(k),0),rv=FIN||s.ok||s.rt==2||s.v,v=V();
+let h=`<div class="top"><div><div class="ttl">BAINTE1X Final Practice</div><div class="mut">${n}/100 answered</div></div><div><span class="chip">★ ${sc}</span><span class="chip dots" title="3 correct in a row = power-up">${[0,1,2].map(k=>`<span class="${k<st?"on":""}"></span>`).join("")}</span><button class="chip pw" onclick="pwBtn()" ${pw?"":"disabled"}>⚡ ${pw}</button></div></div><div class="bar"><i style="width:${n}%"></i></div>`;
+h+=`<div class="seg">${[["A","All (100)"],["T","Theory (53)"],["P","Computation (47)"]].map(([k,l])=>`<button class="${f==k?"on":""}" onclick="tab('${k}')">${l}</button>`).join("")}</div>`;
+if(panel){const w=S.map((_,k)=>k).filter(k=>S[k].w&&!S[k].rt&&!S[k].v);h+=`<div class="card"><div class="ttl">⚡ Pick a wrong answer to retry</div>`+w.map(k=>`<button class="o" onclick="usePw(${k})"><b>${k+1}</b>Wk ${WK[Q[k].t]} · ${TOP[Q[k].t]}</button>`).join("")+`<button onclick="panel=0;render()">Cancel</button></div>`}
+h+=`<div class="card"><span class="tag">Item ${i+1}/100</span><span class="tag">Wk ${WK[q.t]} · ${TOP[q.t]}</span><span class="tag">${q.k=="T"?"Theory":"Computation"}</span>${q.d||""}${noteBox(q)}<div class="q">${q.q}</div>`;
+q.o.forEach((o,j)=>{let c="";
+if(s.d){if(o.c&&rv)c="ok";else if(s.r===j)c="bad";else c="dim";if(an==i&&j==s.r)c+=o.c?" pop":" shake"}else if(j===s.x)c="bad";
+h+=`<button class="o ${c}" ${s.d||j===s.x?"disabled":""} onclick="ans(${j})"><b>${"ABCDE"[j]}</b>${o.s}</button>`});
+if(s.h||s.hs)h+=`<div class="hint">💡 ${q.h}</div>`;
+if(s.v)h+=`<div class="fb" style="color:var(--hint)">Answer revealed: no points. Review this one again!</div>`;else if(s.d&&s.ok)h+=`<div class="fb ok">${s.pu?"Corrected! Half credit.":s.h?"Correct (hint used, half credit)":"Correct! 🎉"}</div>`;
+else if(s.d&&s.rt==2)h+=`<div class="fb bad">Still not right. The correct answer is now shown.</div>`;
+else if(s.d&&!FIN)h+=`<div class="fb bad">Not quite. Here’s a hint! Get 3 correct in a row to earn a ⚡ power-up and retry this.</div>`;
+if(q.sol&&(s.v||s.sh||FIN))h+=solBox(q);
+if(q.k=="P")h+=addBox(q);
+h+=`<div class="row">`;
+if(q.k=="P"&&!s.v&&!s.ok&&!FIN)h+=`<button onclick="rev()">🔍 Reveal answer &amp; solution (no points)</button>`;
+if(q.k=="P"&&s.ok&&!s.sh)h+=`<button onclick="S[i].sh=1;render()">🔍 See solution</button>`;
+if(!s.d&&!s.h&&!s.hs)h+=`<button onclick="hint()">💡 Hint (½ pt)</button>`;
+h+=`<span class="sp"></span><button onclick="go(-1)" ${v[0]==i?"disabled":""}>←</button><button class="${s.d?"p":""}" onclick="go(1)" ${v[v.length-1]==i?"disabled":""}>→</button></div></div>
+<div class="row"><button class="p" onclick="fin()">Finish &amp; see score</button><button onclick="if(confirm('Restart?'))init()">Restart</button></div><div class="grid">`;
+v.forEach(k=>{const x=S[k];h+=`<b class="${x.v?"y":x.d?(x.ok?"c":"w"):""} ${k==i?"cur":""}" onclick="i=${k};panel=0;render()">${k+1}</b>`});
+const a1=$("nl")?$("nl").value:"",a2=$("nv")?$("nv").value:"";A.innerHTML=h+"</div>";an=-1;if(LI===i){if(a1&&$("nl"))$("nl").value=a1;if(a2&&$("nv"))$("nv").value=a2}LI=i}
+function go(d){const v=V(),p=v.indexOf(i)+d;if(p>=0&&p<v.length){i=v[p];panel=0;render()}}
+function tab(x){f=x;if(f!="A"&&Q[i].k!=f)i=V()[0];render()}
+function hint(){S[i].h=1;render()}
+const esc=t=>String(t).replace(/</g,"&lt;");
+function noteBox(q){if(q.k!="P")return"";const L=NT.map((n,x)=>[n,x]).filter(([n])=>n.c==q.c);if(!L.length)return"";return `<div class="nt"><b>📝 My notes</b>${L.map(([n,x])=>`<div class="nr"><span>${esc(n.l)} = <b>${esc(n.v)}</b></span><button onclick="delNote(${x})" title="Remove">✕</button></div>`).join("")}</div>`}
+function addBox(q){const pre=S[i].ok&&!S[i].nd;return `<div class="nt"><b>${pre?"📝 Save what you got for the next question":"📝 Add your own note"}</b><div class="nrow"><input id="nl" placeholder="e.g. Net income"><span>=</span><input id="nv" inputmode="decimal" placeholder="your value" value="${pre&&!q.e?q.a:""}"><button class="p" onclick="addNote()">Save</button></div></div>`}
+function addNote(){const l=$("nl").value.trim()||"Item "+(i+1);let v=$("nv").value.trim();if(!v){toast("Type the amount you got");return}const m=parseFloat(v.replace(/[,₱\s]/g,""));if(!isNaN(m))v="₱"+m.toLocaleString("en-PH");NT.push({c:Q[i].c,k:i,l,v});S[i].nd=1;$("nl").value="";$("nv").value="";render()}
+function delNote(x){const n=NT[x];if(n)S[n.k].nd=0;NT.splice(x,1);render()}
+function solBox(q){const t=q.sol.split("|").map(x=>`<li>${x.replace(/(₱[\d,]+)/g,"<b>$1</b>")}</li>`).join(""),n=q.a.toLocaleString("en-PH");return `<div class="sol"><div class="ttl2">🔍 How it’s solved</div><ol>${t}</ol><div class="ans">${q.e?`Answer: <b>E. Some other amount</b> (the correct ₱${n} is not listed in A–D)`:`Answer: <b>₱${n}</b>`}</div></div>`}
+function rev(){const s=S[i];if(s.v)return;s.v=1;if(!s.d)s.r=null;s.d=1;s.ok=0;st=0;render()}
+function ans(j){const s=S[i],q=Q[i];if(s.d||j===s.x)return;s.r=j;s.d=1;s.ok=q.o[j].c?1:0;an=i;
+if(s.rt==1){s.rt=2;s.pu=1}
+else if(s.ok){if(++st>=3){st=0;pw++;toast("⚡ Power-up earned! Tap ⚡ to retry a wrong answer")}}
+else{st=0;s.w=1;s.hs=1}
+render()}
+function pwBtn(){if(!S.some(x=>x.w&&!x.rt&&!x.v)){toast("No wrong answers to revisit yet");return}panel=1;render()}
+function usePw(k){pw--;const s=S[k];s.rt=1;s.d=0;s.x=s.r;s.r=null;s.ok=0;panel=0;f="A";i=k;render()}
+function fin(){FIN=1;let tot=0,rows="";
+TOP.forEach((t,k)=>{let g=0,m=0;Q.forEach((q,x)=>{if(q.t==k){m++;g+=pts(x)}});tot+=g;rows+=`<tr><td>Wk ${WK[k]} · ${t}</td><td class="n">${g}/${m}</td></tr>`});
+const n=S.filter(x=>x.d).length,w=S.filter(x=>x.d&&!x.ok&&!x.v).length,y=S.filter(x=>x.v).length;
+A.innerHTML=`<div class="card"><div class="ttl">Results</div><div style="font-size:40px;font-weight:700;margin:6px 0">${tot}<span class="mut" style="font-size:20px"> / 100</span></div><div class="mut">${n} answered · ${w} wrong · ${y} revealed (yellow, review these) · correct answers are now shown in review</div></div><div class="card"><table>${rows.replace(/<td>/g,'<td style="padding:6px 4px;border-bottom:1px solid var(--bd)">')}</table></div><div class="row"><button class="p" onclick="init()">Retake</button><button onclick="render()">Review items</button></div>`}
+init();
+</script></body></html>

@@ -4,725 +4,785 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="apple-touch-icon" href="../../icon.png">
-<title>Chapter 2: Integrated Accounting Fundamentals — Reviewer</title>
+<title>The General Ledger — Accounting Review Quiz</title>
 <style>
   :root{
-    --bg: #fbf7ef;
-    --ink: #241a0f;
-    --amber: #f2a71b;
-    --amber-dark: #d68c0a;
-    --dark: #2b1d0e;
-    --green: #1f8a4c;
-    --green-bg: #e6f6ec;
-    --red: #c0392b;
-    --red-bg: #fdecea;
-    --card: #ffffff;
-    --muted: #8a7a63;
-    --border: #ece2ce;
+    --bg-deep:#132A21;
+    --bg-deep-2:#0D1F19;
+    --parchment:#F6F0DD;
+    --parchment-dim:#EDE4C8;
+    --ink:#1B2A22;
+    --ledger-green:#1F5C42;
+    --ledger-green-dim:#2E7A57;
+    --gold:#C7A247;
+    --gold-dim:#8E7433;
+    --stamp-red:#A5352A;
+    --stamp-green:#2E6E45;
+    --rule:#C9BB8E;
+    --display: Georgia, 'Times New Roman', serif;
+    --body: 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'Courier New', Courier, monospace;
   }
-  * { box-sizing: border-box; }
-  html {
-  	margin-bottom: 170px;
-  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
   body{
-    margin:0;
-    font-family: 'Georgia', 'Iowan Old Style', serif;
-    background: var(--bg);
-    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #1B3E2F 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
+    color:var(--parchment);
+    font-family:var(--body);
     min-height:100vh;
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding: 18px 12px 90px;
+    padding:28px 16px 60px;
   }
-  .wrap{ width:100%; max-width: 760px; }
-  header.top{
-    background: var(--dark);
-    color: #fff;
-    border-radius: 16px;
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-  }
-  header.top h1{
-    font-size: 1.05rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin: 0 0 12px 0;
-    font-weight: 700;
-    color: var(--amber);
-  }
-  .stat-row{
-    display:flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .stat{
-    flex: 1 1 0;
-    min-width: 80px;
-    background: rgba(255,255,255,0.06);
-    border-radius: 10px;
-    padding: 8px 10px;
-    text-align:center;
-  }
-  .stat .num{ font-size:1.35rem; font-weight:700; font-family: Arial, sans-serif; }
-  .stat .label{ font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color:#cbb98c; margin-top:2px;}
-  .stat.correct .num{ color:#6fe3a0; }
-  .stat.wrong .num{ color:#ff8f80; }
-  .stat.answered .num{ color:#ffd479; }
-  .progress-bar{
-    height:6px; background: rgba(255,255,255,0.15); border-radius: 4px; margin-top:12px; overflow:hidden;
-  }
-  .progress-fill{ height:100%; background: var(--amber); transition: width .25s ease; }
+  .wrap{width:100%;max-width:820px;}
 
+  header.top{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .ledger-mark{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--mono);
+    letter-spacing:.18em;
+    font-size:11px;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    padding:4px 12px;
+    border-radius:2px;
+    text-transform:uppercase;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(28px,5vw,42px);
+    margin:14px 0 6px;
+    letter-spacing:.01em;
+  }
+  h1 em{font-style:italic;color:var(--gold);}
+  .subtitle{
+    font-size:14px;
+    color:var(--parchment-dim);
+    opacity:.8;
+  }
+
+  nav.tabs{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin:22px 0 18px;
+    flex-wrap:wrap;
+  }
+  nav.tabs button{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    background:transparent;
+    color:var(--parchment-dim);
+    border:1px solid var(--ledger-green-dim);
+    padding:9px 16px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  nav.tabs button.active{
+    background:var(--ledger-green);
+    color:var(--parchment);
+    border-color:var(--ledger-green);
+  }
+  nav.tabs button:hover:not(.active){border-color:var(--gold-dim); color:var(--gold);}
+  nav.tabs button:disabled{opacity:.35; cursor:not-allowed;}
+
+  /* Ledger card */
   .card{
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px 20px 16px;
-    box-shadow: 0 2px 10px rgba(60,40,10,0.06);
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:3px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.05);
+    position:relative;
+    overflow:hidden;
   }
-  .qmeta{
-    display:flex; justify-content:space-between; align-items:center;
-    font-family: Arial, sans-serif;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-bottom: 10px;
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0;left:56px;right:0;bottom:0;
+    background-image: repeating-linear-gradient(180deg, transparent 0 38px, var(--rule) 38px 39px);
+    opacity:.35;
+    pointer-events:none;
   }
-  .qmeta .pill{
-    background: var(--amber);
-    color: #2b1d0e;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-weight: 700;
+  .card::after{
+    content:"";
+    position:absolute;
+    top:0;left:44px;bottom:0;width:1px;
+    background:var(--stamp-red);
+    opacity:.25;
   }
-  .question-text{
-    font-size: 1.15rem;
-    line-height: 1.5;
-    margin: 4px 0 18px 0;
-    font-weight: 600;
+  .card-inner{position:relative; padding:26px 26px 26px 70px;}
+
+  .balance-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--bg-deep-2);
+    border:1px solid var(--ledger-green-dim);
+    border-radius:3px;
+    padding:10px 18px;
+    margin-bottom:18px;
+    font-family:var(--mono);
+    font-size:13px;
   }
-  .options{ display:flex; flex-direction:column; gap:10px; }
+  .balance-bar .col{text-align:center; flex:1;}
+  .balance-bar .label{display:block; font-size:10px; letter-spacing:.12em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;}
+  .balance-bar .val{font-size:18px; color:var(--parchment);}
+  .balance-bar .divider{width:1px; align-self:stretch; background:var(--ledger-green-dim); margin:0 10px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ledger-green);
+    margin-bottom:8px;
+  }
+  .question{
+    font-family:var(--display);
+    font-size:19px;
+    line-height:1.45;
+    margin:0 0 18px;
+  }
+  .options{display:flex; flex-direction:column; gap:10px;}
   .opt{
     display:flex;
     align-items:flex-start;
-    gap: 10px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
+    gap:12px;
+    text-align:left;
+    background:transparent;
+    border:1px solid #C9BB8E;
+    border-radius:2px;
+    padding:11px 14px;
+    font-family:var(--body);
+    font-size:14.5px;
+    color:var(--ink);
     cursor:pointer;
-    transition: background .15s ease, border-color .15s ease;
-    font-family: Arial, sans-serif;
-    font-size: 0.96rem;
-    line-height: 1.4;
+    transition:all .12s ease;
   }
-  .opt:hover{ background: #fff8ea; border-color: var(--amber); }
+  .opt:hover:not(.locked){background:rgba(31,92,66,.08); border-color:var(--ledger-green);}
   .opt .letter{
-    font-weight:700; color: var(--amber-dark);
-    min-width: 20px;
+    font-family:var(--mono);
+    font-weight:bold;
+    color:var(--ledger-green);
+    flex-shrink:0;
+    width:18px;
   }
-  .opt.correct{ background: var(--green-bg); border-color: var(--green); }
-  .opt.incorrect{ background: var(--red-bg); border-color: var(--red); }
-  .opt.disabled{ cursor:default; }
-  .opt.dim{ opacity: 0.55; }
+  .opt.correct{background:rgba(46,110,69,.16); border-color:var(--stamp-green);}
+  .opt.correct .letter{color:var(--stamp-green);}
+  .opt.wrong{background:rgba(165,53,42,.14); border-color:var(--stamp-red);}
+  .opt.wrong .letter{color:var(--stamp-red);}
+  .opt.locked{cursor:default;}
 
-  .result-banner{
-    margin-top: 14px;
-    font-family: Arial, sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    padding: 10px 14px;
-    border-radius: 10px;
-  }
-  .result-banner.correct{ background: var(--green-bg); color: var(--green); }
-  .result-banner.incorrect{ background: var(--red-bg); color: var(--red); }
-
-  .match-list{ display:flex; flex-direction:column; gap:10px; }
-  .match-row{
-    display:flex; align-items:center; gap:12px;
-    font-family: Arial, sans-serif;
-    font-size: 0.92rem;
-  }
-  .match-term{
-    flex: 0 0 40%;
-    font-weight:700;
-    background:#fff8ea;
-    border:1.5px solid var(--border);
-    border-radius:10px;
-    padding: 10px 12px;
-  }
-  select.match-select{
-    flex:1;
-    padding: 10px 10px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    font-family: Arial, sans-serif;
-    font-size: 0.9rem;
-    background:#fff;
-    width: 100%;
-  }
-  .match-row.correct select{ border-color: var(--green); background: var(--green-bg); }
-  .match-row.incorrect select{ border-color: var(--red); background: var(--red-bg); }
-  .match-row .mark{ width:22px; text-align:center; font-weight:700; }
-  .match-row.correct .mark{ color: var(--green); }
-  .match-row.incorrect .mark{ color: var(--red); }
-
-  button.submit-btn{
-    margin-top: 16px;
-    background: var(--amber);
-    color: var(--dark);
-    border:none;
-    font-family: Arial, sans-serif;
-    font-weight: 700;
-    font-size: 0.92rem;
-    padding: 11px 18px;
-    border-radius: 10px;
-    cursor:pointer;
-  }
-  button.submit-btn:hover{ background: var(--amber-dark); color:#fff; }
-  button.submit-btn:disabled{ opacity:0.45; cursor:not-allowed; }
-  a {
-  	color: #f2a71b;
-  }
-  .exp-toggle{
-    margin-top: 14px;
-    background: none;
-    border: 1.5px dashed var(--amber-dark);
-    color: var(--amber-dark);
-    font-family: Arial, sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    padding: 9px 14px;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  .exp-toggle:hover{ background: #fff8ea; }
-  .explanation{
-    margin-top: 12px;
-    background: #f4ecdb;
-    border-left: 4px solid var(--amber-dark);
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-family: Arial, sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: #4a3a20;
+  .stamp{
     display:none;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:.08em;
+    border:3px solid;
+    border-radius:4px;
+    padding:6px 16px;
+    transform:rotate(-6deg);
+    text-transform:uppercase;
+    margin:16px auto 6px;
+    width:fit-content;
+    opacity:0;
   }
-  .explanation.show{ display:block; }
+  .stamp.show{display:block; animation:stampIn .28s ease-out forwards;}
+  .stamp.ok{color:var(--stamp-green); border-color:var(--stamp-green);}
+  .stamp.no{color:var(--stamp-red); border-color:var(--stamp-red);}
+  @keyframes stampIn{
+    0%{opacity:0; transform:rotate(-6deg) scale(1.6);}
+    70%{opacity:1;}
+    100%{opacity:1; transform:rotate(-6deg) scale(1);}
+  }
 
-  nav.bottom{
-    position: fixed;
-    bottom: 0; left:0; right:0;
-    background: var(--dark);
-    padding: 12px 16px;
+  .footer-row{
     display:flex;
-    justify-content:center;
-    gap: 14px;
-    box-shadow: 0 -4px 14px rgba(0,0,0,0.18);
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
   }
-  nav.bottom .inner{
-    width:100%; max-width: 760px;
-    display:flex; justify-content:space-between; align-items:center; gap:10px;
-  }
-  nav.bottom button{
-    font-family: Arial, sans-serif;
-    font-weight:700;
-    font-size: 0.9rem;
-    padding: 11px 20px;
-    border-radius: 10px;
+  .progress{font-family:var(--mono); font-size:12px; color:var(--gold-dim); opacity:.9;}
+  .btn{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    background:var(--ledger-green);
+    color:var(--parchment);
     border:none;
+    padding:10px 20px;
+    border-radius:2px;
     cursor:pointer;
-    background: var(--amber);
-    color: var(--dark);
-    flex: 0 0 auto;
+    transition:background .15s ease;
   }
-  nav.bottom button:disabled{ opacity:0.35; cursor:not-allowed; }
-  nav.bottom .center-label{
-    color:#e8dcc0;
-    font-family: Arial, sans-serif;
-    font-size: 0.82rem;
-    text-align:center;
-    flex: 1 1 auto;
+  .btn:hover{background:var(--ledger-green-dim);}
+  .btn:disabled{opacity:.35; cursor:not-allowed;}
+  .btn.ghost{background:transparent; border:1px solid var(--ledger-green); color:var(--ledger-green);}
+
+  /* Matching */
+  .set-title{
+    font-family:var(--display);
+    font-size:20px;
+    margin:0 0 4px;
   }
-  .restart-row{
-    display:flex; justify-content:flex-end; margin-bottom: 10px;
+  .set-sub{font-family:var(--mono); font-size:11px; color:var(--ledger-green); text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px;}
+  table.match{width:100%; border-collapse:collapse; font-size:14px;}
+  table.match th{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    text-align:left; color:var(--ledger-green); border-bottom:1px solid var(--rule); padding:6px 8px;
   }
-  .restart-btn{
-    font-family: Arial, sans-serif;
-    font-size: 0.78rem;
-    font-weight:700;
-    color: var(--dark);
-    background: transparent;
-    border: 1.5px solid var(--dark);
-    border-radius: 999px;
-    padding: 6px 14px;
-    cursor:pointer;
+  table.match td{padding:9px 8px; border-bottom:1px dotted var(--rule); vertical-align:top;}
+  table.match td.term{font-family:var(--body); width:44%;}
+  table.match select{
+    width:100%;
+    font-family:var(--body);
+    font-size:13.5px;
+    padding:7px 8px;
+    border:1px solid #C9BB8E;
+    border-radius:2px;
+    background:#FFFDF6;
+    color:var(--ink);
   }
-  .restart-btn:hover{ background: var(--dark); color:#fff; }
-  .match-title{ font-size:0.8rem; color:var(--muted); font-family:Arial, sans-serif; margin-bottom:14px; }
+  select.correct{border-color:var(--stamp-green); background:rgba(46,110,69,.1);}
+  select.wrong{border-color:var(--stamp-red); background:rgba(165,53,42,.08);}
+  .defs-box{
+    margin-top:16px;
+    background:#FFFDF6;
+    border:1px dashed var(--rule);
+    border-radius:2px;
+    padding:12px 14px;
+    font-size:13px;
+    line-height:1.7;
+  }
+  .defs-box .eyebrow{margin-bottom:6px;}
+  .defs-box b{font-family:var(--mono); color:var(--ledger-green); margin-right:6px;}
+
+  /* Results */
+  .results h2{font-family:var(--display); font-size:26px; margin-top:0;}
+  .score-grid{display:flex; gap:14px; margin:18px 0; flex-wrap:wrap;}
+  .score-tile{
+    flex:1; min-width:140px;
+    background:#FFFDF6; border:1px solid var(--rule); border-radius:3px;
+    padding:16px; text-align:center;
+  }
+  .score-tile .n{font-family:var(--mono); font-size:30px; color:var(--ledger-green); font-weight:bold;}
+  .score-tile .l{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dim); margin-top:4px;}
+  .missed-list{font-family:var(--mono); font-size:13px; line-height:1.9; background:#FFFDF6; border:1px dashed var(--rule); padding:14px; border-radius:2px;}
+  .missed-list .none{color:var(--stamp-green);}
+
+  .intro-copy{font-size:14px; line-height:1.7; color:var(--ink); margin-bottom:6px;}
+  .start-row{display:flex; justify-content:center; margin-top:20px;}
+
+  footer.credit{
+    margin-top:26px; text-align:center; font-family:var(--mono); font-size:10.5px;
+    letter-spacing:.08em; color:var(--parchment-dim); opacity:.55; text-transform:uppercase;
+  }
+
+  @media (max-width:560px){
+    .card-inner{padding:20px 16px 20px 40px;}
+    .card::before{left:34px;}
+    .card::after{left:26px;}
+    .balance-bar{flex-wrap:wrap; gap:10px;}
+    .balance-bar .divider{display:none;}
+    table.match td.term{width:38%;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .stamp.show{animation:none; opacity:1;}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <header class="top">
-    <h1>Analyzing Transactions — Reviewer</h1>
-    <p>Have you enjoyed reviewing? Visit <a href="https://justinlrt.github.io">me</a> after your session!</p>
-    <div class="stat-row">
-      <div class="stat correct"><div class="num" id="statCorrect">0</div><div class="label">Correct</div></div>
-      <div class="stat wrong"><div class="num" id="statWrong">0</div><div class="label">Wrong</div></div>
-      <div class="stat answered"><div class="num" id="statAnswered">0/100</div><div class="label">Answered</div></div>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="ledger-mark">Folio No. 1 &middot; A.Y. 26-27</span>
+    <h1>The General <em>Ledger</em></h1>
+    <div class="subtitle">Accounting &amp; Its Environment — a self-check review for Monday's quiz</div>
   </header>
 
-  <div class="restart-row">
-    <button class="restart-btn" id="restartBtn">Shuffle &amp; Restart</button>
+  <nav class="tabs">
+    <button id="tab-intro" class="active" onclick="showPane('intro')">Start</button>
+    <button id="tab-mcq" onclick="showPane('mcq')">Part I · Multiple Choice</button>
+    <button id="tab-match" onclick="showPane('match')">Part II · Matching Type</button>
+    <button id="tab-results" onclick="showPane('results')" disabled>Results</button>
+  </nav>
+
+  <div class="balance-bar">
+    <div class="col"><span class="label">Credits (Correct)</span><span class="val" id="bar-correct">0</span></div>
+    <div class="divider"></div>
+    <div class="col"><span class="label">Debits (Incorrect)</span><span class="val" id="bar-wrong">0</span></div>
+    <div class="divider"></div>
+    <div class="col"><span class="label">Items Answered</span><span class="val" id="bar-answered">0 / 100</span></div>
   </div>
 
-  <div class="card" id="cardArea"></div>
+  <div class="card"><div class="card-inner">
+
+    <!-- INTRO PANE -->
+    <section id="pane-intro">
+      <div class="eyebrow">Before You Begin</div>
+      <p class="set-title" style="margin-bottom:10px;">100 Items, Two Parts</p>
+      <p class="intro-copy"><strong>Part I (Items 1–50)</strong> is multiple choice — pick A, B, C, or D and get an instant ink-stamp verdict.</p>
+      <p class="intro-copy"><strong>Part II (Items 51–100)</strong> is matching type, organized into six ledger folios (accounting concepts, qualitative characteristics, branches of accounting, regulatory bodies, sectors &amp; organizations, and history/standard-setters). Match each term to its definition using the dropdowns, then post the entry.</p>
+      <p class="intro-copy">Your running balance up top tracks credits (correct) against debits (incorrect) — the two should reconcile to 100 by the end. Your final Results folio lists exactly which items to restudy.</p>
+      <div class="start-row"><button class="btn" onclick="showPane('mcq')">Open Part I &rarr;</button></div>
+    </section>
+
+    <!-- MCQ PANE -->
+    <section id="pane-mcq" style="display:none;">
+      <div class="eyebrow" id="mcq-eyebrow">Part I &middot; Multiple Choice</div>
+      <div class="question" id="mcq-question"></div>
+      <div class="options" id="mcq-options"></div>
+      <div class="stamp" id="mcq-stamp"></div>
+      <div class="footer-row">
+        <span class="progress" id="mcq-progress"></span>
+        <div>
+          <button class="btn ghost" id="mcq-prev" onclick="mcqNav(-1)">&larr; Prev</button>
+          <button class="btn" id="mcq-next" onclick="mcqNav(1)">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCH PANE -->
+    <section id="pane-match" style="display:none;">
+      <div class="eyebrow">Part II &middot; Matching Type</div>
+      <div class="set-title" id="match-title"></div>
+      <div class="set-sub" id="match-sub"></div>
+      <table class="match">
+        <thead><tr><th>Term</th><th>Your Match</th></tr></thead>
+        <tbody id="match-rows"></tbody>
+      </table>
+      <div class="defs-box" id="match-defs"></div>
+      <div class="footer-row">
+        <span class="progress" id="match-progress"></span>
+        <div>
+          <button class="btn ghost" id="match-prev" onclick="matchNav(-1)">&larr; Prev Folio</button>
+          <button class="btn" id="match-check" onclick="checkSet()">Post Entry (Check)</button>
+          <button class="btn" id="match-next" onclick="matchNav(1)" style="display:none;">Next Folio &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS PANE -->
+    <section id="pane-results" style="display:none;" class="results">
+      <h2>Trial Balance — Final Results</h2>
+      <div class="score-grid">
+        <div class="score-tile"><div class="n" id="res-mcq">0/50</div><div class="l">Part I Score</div></div>
+        <div class="score-tile"><div class="n" id="res-match">0/50</div><div class="l">Part II Score</div></div>
+        <div class="score-tile"><div class="n" id="res-total">0/100</div><div class="l">Overall Total</div></div>
+      </div>
+      <div class="eyebrow">Items to Restudy</div>
+      <div class="missed-list" id="res-missed"></div>
+    </section>
+
+  </div></div>
+
+  <footer class="credit">Integrated Accounting Fundamentals — Accounting &amp; Its Environment · Review Tool</footer>
 </div>
-
-<nav class="bottom">
-  <div class="inner">
-    <button id="prevBtn">◀ Previous</button>
-    <div class="center-label" id="slideLabel">Slide 1 / 76</div>
-    <button id="nextBtn">Next ▶</button>
-  </div>
-</nav>
 
 <script>
 /* ---------------------------------------------------------
-   CONTENT: 70 multiple-choice items + 6 matching sets (5 pairs each) = 100 items
+   DATA — 50 Multiple Choice (Items 1-50)
 --------------------------------------------------------- */
-const MCQ = [
-{q:"Which term best describes accounting as a whole system?",options:["A system that only stores tax records","An information and measurement system that identifies, records, and communicates business activity","A method used only by banks","A legal requirement with no analytical purpose"],correct:1,exp:"Accounting identifies, records, and communicates relevant, reliable, and comparable information about a business's activities."},
-{q:"What is an Accounting Information System?",options:["A spreadsheet template","The means by which an entity records, stores, and retrieves financial and managerial information for reporting","A government portal for filing taxes","A marketing analytics tool"],correct:1,exp:"It is the means by which a reporting entity records and stores information from transactions so it can later retrieve and report it."},
-{q:"Double-entry bookkeeping views each transaction as having:",options:["No effect on accounts","A single effect only","A two-fold effect — value received and value parted with","Three simultaneous effects"],correct:2,exp:"Double-entry bookkeeping reflects both a value received and a value parted with for every transaction."},
-{q:"Single-entry accounting is typically adopted by:",options:["Multinational corporations only","Organizations with few, simple transactions, such as small businesses and practicing professionals","Publicly listed companies","Government agencies exclusively"],correct:1,exp:"Single-entry bookkeeping suits small enterprises or professionals with relatively few and simple transactions."},
-{q:"Which books of account are typically used under single-entry accounting?",options:["General ledger and subsidiary ledger only","Day book/General journal, and cash book with subsidiary ledgers","Worksheet and adjusted trial balance","Financial statements only"],correct:1,exp:"Single-entry systems commonly rely on a day book (general journal) plus a cash book and subsidiary ledgers."},
-{q:"Bookkeeping is best defined as:",options:["The analysis phase of accounting","The systematic and chronological recording of transactions and events — the recording phase of accounting","The preparation of tax returns","The auditing of financial statements"],correct:1,exp:"Bookkeeping is the recording phase of accounting, done systematically and chronologically."},
-{q:"In double-entry bookkeeping, the 'Concept of Duality' refers to:",options:["Recording a transaction twice by mistake","Every transaction having two-fold effects reflected in the records","Only large transactions needing two approvals","Using two different journals for one entry"],correct:1,exp:"Duality means every transaction has a two-fold effect (value received and value parted with)."},
-{q:"The 'Concept of Equilibrium' in double-entry bookkeeping means:",options:["Debits and credits eventually go out of balance","The two-fold effects of a transaction keep the accounting equation in balance","Only equity accounts must balance","Balancing is optional if amounts are small"],correct:1,exp:"Equilibrium reflects that the dual effects of transactions keep total debits equal to total credits."},
-{q:"An 'account' in accounting is best described as:",options:["A physical folder of receipts","The basic storage of information recording increases and decreases in a specific asset, liability, equity, income, or expense item","A bank account only","A tax identification record"],correct:1,exp:"An account is the basic unit that stores the increases and decreases of a specific financial statement item."},
-{q:"A chart of accounts is:",options:["A pie chart of expenses","A list of all the accounts used by a business","A graph of net income over time","A single ledger page"],correct:1,exp:"The chart of accounts lists every account a business uses in its books."},
-{q:"Contra accounts are presented in the financial statements as:",options:["An addition to their related account","A deduction to their related account","A completely separate statement","Notes to financial statements only"],correct:1,exp:"Contra accounts reduce (are deducted from) their related account in the financial statements."},
-{q:"Adjunct accounts are presented in the financial statements as:",options:["A deduction to their related account","An addition to their related account","Off-balance-sheet items only","Suspense entries"],correct:1,exp:"Adjunct accounts add to the balance of their related account."},
-{q:"A suspense account is used when:",options:["A transaction is fraudulent","The appropriate general ledger account could not be determined at the time the transaction was recorded","The company wants to hide losses","Cash is physically missing"],correct:1,exp:"A suspense account temporarily holds amounts when the correct account can't yet be identified."},
-{q:"Real (permanent) accounts are characterized by:",options:["Zeroing out at the end of every period","Having running balances that continually accumulate across periods","Only being used for income and expenses","Never appearing on the balance sheet"],correct:1,exp:"Real/permanent accounts carry running balances forward from period to period."},
-{q:"Nominal (temporary) accounts are characterized by:",options:["Running balances that accumulate forever","Balances that zero out at the end of each accounting period","Being reported only in the notes","Applying only to liabilities"],correct:1,exp:"Nominal/temporary accounts (like income and expenses) are closed to zero at period end."},
-{q:"Which of the following is the correct definition of an asset?",options:["A present obligation to transfer resources","A present economic resource controlled by the entity as a result of past events, with potential to produce economic benefits","Assets minus liabilities","An increase in equity from owner investment"],correct:1,exp:"An asset is a present economic resource controlled by the entity from past events with potential future economic benefit."},
-{q:"Which of the following is the correct definition of a liability?",options:["A present obligation of the entity to transfer an economic resource as a result of past events","A resource that produces future benefits","The residual interest after deducting liabilities","An inflow that increases equity"],correct:0,exp:"A liability is a present obligation to transfer an economic resource arising from past events."},
-{q:"Equity is defined as:",options:["Assets plus liabilities","Liabilities minus assets","Assets minus liabilities","Total income for the period"],correct:2,exp:"Equity equals assets minus liabilities."},
-{q:"Income is best defined as:",options:["Decreases in economic benefits from asset outflows","Increases in economic benefits during the period other than those from owner investments","Contributions by the business owners","A liability account"],correct:1,exp:"Income refers to increases in economic benefits (inflows/enhancements of assets or decreases of liabilities) other than owner investments."},
-{q:"Expenses are best defined as:",options:["Increases in economic benefits from sales","Decreases in economic benefits during the period, other than distributions to owners","Contributions by owners to the business","Assets minus liabilities"],correct:1,exp:"Expenses are decreases in economic benefits (outflows/depletions of assets or increases in liabilities) other than distributions to owners."},
-{q:"The basic accounting equation is:",options:["Assets = Liabilities − Capital","Assets = Liabilities + Capital","Capital = Assets + Liabilities","Liabilities = Assets + Capital"],correct:1,exp:"The fundamental accounting equation is Assets = Liabilities + Capital."},
-{q:"Rearranging the accounting equation, Capital equals:",options:["Assets + Liabilities","Liabilities − Assets","Assets − Liabilities","Assets × Liabilities"],correct:2,exp:"Since Assets = Liabilities + Capital, then Capital = Assets − Liabilities."},
-{q:"Rearranging the accounting equation, Liabilities equals:",options:["Assets − Capital","Assets + Capital","Capital − Assets","Capital ÷ Assets"],correct:0,exp:"Since Assets = Liabilities + Capital, then Liabilities = Assets − Capital."},
-{q:"In a sole proprietorship's capital presentation, which item is subtracted in arriving at Ending Capital?",options:["Beginning Capital","Withdrawal","Net Income","Assets"],correct:1,exp:"The capital roll-forward is: Beginning Capital, less Withdrawal, plus/minus Net Income/Loss, equals Ending Capital."},
-{q:"In the capital presentation formula, what comes after Beginning Capital and Withdrawal?",options:["Total Liabilities","Net Income or Loss","Total Assets","Accounts Receivable"],correct:1,exp:"The formula flows: Beg. Capital, Withdrawal, Net Income/Loss, then Ending Capital."},
-{q:"In a partnership, capital/equity is presented:",options:["As a single combined figure with no partner detail","Separately for each partner (e.g., Partner A, Partner B)","Only as retained earnings","As common stock and preferred stock"],correct:1,exp:"Partnership equity is broken down by individual partner capital accounts."},
-{q:"Which of the following is part of a corporation's stockholders' equity section?",options:["Withdrawal account","Common Stock and Retained Earnings","Day book","Suspense account"],correct:1,exp:"Corporate equity includes accounts like Common Stock, Preferred Stock, Share Premium (APIC), and Retained Earnings (Deficit)."},
-{q:"In the corporation equity presentation, APIC stands for additional amounts received in excess of par for which two share types?",options:["Common Stock and Preferred Stock","Common Stock and Retained Earnings","Preferred Stock and Notes Payable","Retained Earnings and Deficit"],correct:0,exp:"Share Premium/APIC is presented separately for Common Stock (CS) and Preferred Stock (PS)."},
-{q:"In the expanded accounting equation example, which items make up the Assets side?",options:["Accounts Payable and Notes Payable","Cash, Accounts Receivable, Inventory, and Property, Plant & Equipment","Capital, Withdrawals, Income, and Expenses","Common Stock and Preferred Stock"],correct:1,exp:"The Assets side of the expanded equation example includes Cash + Accounts Receivable + Inventory + PPE."},
-{q:"In the expanded accounting equation example, which items make up the Liabilities side?",options:["Cash and Inventory","Accounts Payable and Notes Payable","Capital and Withdrawals","Income and Expenses"],correct:1,exp:"Liabilities in the expanded example are represented by Accounts Payable + Notes Payable."},
-{q:"In the expanded accounting equation, the Capital side is composed of:",options:["Cash + Accounts Receivable","Capital − Withdrawals + Income − Expenses","Accounts Payable + Notes Payable","Assets − Liabilities only"],correct:1,exp:"The expanded equation's Capital component is Capital − Withdrawals + Income − Expenses."},
-{q:"The journal is also known as the:",options:["Book of final entries","Book of original entries","Trial balance","Worksheet"],correct:1,exp:"The journal is called the 'book of original entries' because transactions are first recorded there."},
-{q:"Transactions that cannot be recorded in special journals are recorded in the:",options:["General journal","Cash book only","Subsidiary ledger","Statement of accounts"],correct:0,exp:"All transactions not suited to a special journal go into the general journal."},
-{q:"A special journal is used to record:",options:["Only year-end adjustments","Transactions with similar nature, such as sales or cash receipts","Only errors found during audits","Reversing entries exclusively"],correct:1,exp:"Special journals group transactions of a similar nature, such as sales, purchases, cash receipts, and cash disbursements."},
-{q:"Which of the following is NOT typically one of the four common types of special journals?",options:["Sales journal","Purchases journal","Cash receipts journal","Adjusting entries journal"],correct:3,exp:"The typical special journals are Sales, Purchases, Cash Receipts, and Cash (Disbursements/Payments) journals — not an 'adjusting entries journal.'"},
-{q:"In the general journal format, the Date column serves to:",options:["List account numbers","Indicate the recording dates, with transactions arranged chronologically","Show the amount debited","Provide a description of accounts"],correct:1,exp:"The date column shows when transactions occurred, recorded in chronological order."},
-{q:"In the general journal, the Account Titles column is used to:",options:["List the accounts affected by a transaction","Record only the transaction date","Show the ledger account number only","List the source document number"],correct:0,exp:"This column records the names of the accounts affected by the business transaction."},
-{q:"In the general journal, the Debit and Credit columns record:",options:["The chart of account numbers","The monetary effects of the transaction on the accounts","A narrative description only","The signature of the preparer"],correct:1,exp:"These columns capture the peso (or dollar) amounts debited and credited for the transaction."},
-{q:"The ledger is also known as the:",options:["Book of original entries","Book of final entries","Source document register","Worksheet"],correct:1,exp:"The ledger, where account balances are classified and accumulated, is called the 'book of final entries.'"},
-{q:"The general ledger contains:",options:["Only cash transactions","All the accounts appearing in the trial balance","Only customer subsidiary accounts","Only supplier subsidiary accounts"],correct:1,exp:"The general ledger holds all accounts that appear in the trial balance."},
-{q:"A subsidiary ledger is used to:",options:["Replace the general ledger entirely","Provide a breakdown of the balances of controlling accounts","Record only cash disbursements","Summarize net income for the period"],correct:1,exp:"Subsidiary ledgers break down (detail) the balance of a controlling account, such as Accounts Receivable by customer."},
-{q:"In the subsidiary ledger example, the total of individual customer balances should equal:",options:["Zero at all times","The balance of the related control account in the general ledger (e.g., Accounts Receivable)","The total of the cash account","The total liabilities of the business"],correct:1,exp:"Subsidiary ledger balances, when summed, must reconcile to their controlling account in the general ledger."},
-{q:"The Latin words 'debere' and 'credere' used in Pacioli's Summa mean, respectively:",options:["To owe and to entrust","To subtract and to add","To increase and to decrease","To open and to close"],correct:0,exp:"Debere means 'to owe,' and credere means 'to entrust' — the origins of debit and credit."},
-{q:"The term 'debit' literally means:",options:["Right","Left","Increase","Decrease"],correct:1,exp:"Debit means 'left,' and credit means 'right' — referring to sides of an account."},
-{q:"The term 'credit' literally means:",options:["Left","Right","Total","Balance"],correct:1,exp:"Credit means 'right' as opposed to debit, which means 'left.'"},
-{q:"What is the normal balance of an Asset account?",options:["Credit","Debit","Zero","Either debit or credit equally"],correct:1,exp:"Assets normally carry a debit balance."},
-{q:"What is the normal balance of a Liability account?",options:["Debit","Credit","Zero","Neutral"],correct:1,exp:"Liabilities normally carry a credit balance."},
-{q:"What is the normal balance of an Equity account?",options:["Debit","Credit","No balance","Both equally"],correct:1,exp:"Equity accounts normally carry a credit balance."},
-{q:"What is the normal balance of an Income account?",options:["Debit","Credit","Zero","Depends on the industry"],correct:1,exp:"Income accounts normally carry a credit balance."},
-{q:"What is the normal balance of an Expense account?",options:["Credit","Debit","Zero","Both equally"],correct:1,exp:"Expense accounts normally carry a debit balance."},
-{q:"A debit to an Asset account will:",options:["Decrease it","Increase it","Have no effect","Close it to zero"],correct:1,exp:"Debits increase asset accounts, consistent with their normal debit balance."},
-{q:"A credit to an Asset account will:",options:["Increase it","Decrease it","Double it","Have no effect"],correct:1,exp:"Credits decrease asset accounts since their normal balance is debit."},
-{q:"A debit to a Liability account will:",options:["Increase it","Decrease it","Have no effect","Double it"],correct:1,exp:"Debits decrease liability accounts since their normal balance is credit."},
-{q:"A credit to a Liability account will:",options:["Decrease it","Increase it","Have no effect","Zero it out immediately"],correct:1,exp:"Credits increase liability accounts, consistent with their normal credit balance."},
-{q:"A debit to an Equity account will:",options:["Increase it","Decrease it","Have no effect","Only apply to corporations"],correct:1,exp:"Debits decrease equity accounts since equity's normal balance is credit."},
-{q:"A credit to an Income account will:",options:["Decrease it","Increase it","Have no effect","Close the account immediately"],correct:1,exp:"Credits increase income accounts, consistent with income's normal credit balance."},
-{q:"A debit to an Expense account will:",options:["Decrease it","Increase it","Have no effect","Convert it to a liability"],correct:1,exp:"Debits increase expense accounts since expenses normally carry a debit balance."},
-{q:"Which grouping correctly represents the debit side of the equation Assets + Expenses = Liabilities + Equity + Income?",options:["Liabilities + Equity","Assets + Expenses","Income only","Equity only"],correct:1,exp:"Assets and Expenses are the accounts with normal debit balances on one side of the expanded equation."},
-{q:"The accounting cycle is best described as:",options:["A single-step process done once a year","A multistep process used to create an accurate record of a company's financial position summarized in the financial statements","A process exclusive to auditors","A method for filing taxes only"],correct:1,exp:"The accounting cycle is the multistep process businesses follow to accurately record and report financial position."},
-{q:"What is the first step in the accounting cycle?",options:["Journalizing","Identifying and analyzing transactions","Posting to the ledger","Preparing financial statements"],correct:1,exp:"The cycle begins with identifying and analyzing transactions before they are recorded."},
-{q:"What is the second step in the accounting cycle?",options:["Posting","Journalizing","Preparing worksheet","Closing entries"],correct:1,exp:"After analysis, transactions are journalized (recorded in the journal)."},
-{q:"What is the third step in the accounting cycle?",options:["Posting to the ledger","Preparing the unadjusted trial balance","Making adjusting entries","Reversing entries"],correct:0,exp:"After journalizing, entries are posted to the ledger accounts."},
-{q:"What step follows posting in the accounting cycle?",options:["Preparation of the unadjusted trial balance","Closing entries","Reversing entries","Financial statements"],correct:0,exp:"After posting, an unadjusted trial balance is prepared to check that debits equal credits."},
-{q:"Which step comes after the unadjusted trial balance?",options:["Preparation of the worksheet","Post-closing trial balance","Reversing entries","Closing entries"],correct:0,exp:"A worksheet is often prepared next to organize account balances and proposed adjustments."},
-{q:"Adjusting journal entries occur at which point in the accounting cycle?",options:["Before identifying transactions","After the worksheet, before the adjusted trial balance","After closing entries","After reversing entries"],correct:1,exp:"Adjusting entries are made after the worksheet and before preparing the adjusted trial balance."},
-{q:"What immediately follows adjusting entries in the accounting cycle?",options:["Preparing the adjusted trial balance","Identifying transactions","Reversing entries","Post-closing trial balance"],correct:0,exp:"After adjustments are journalized and posted, an adjusted trial balance is prepared."},
-{q:"Financial statements are generated at which stage of the accounting cycle?",options:["Right after identifying transactions","After the adjusted trial balance is prepared","Before journalizing","Before posting"],correct:1,exp:"Financial statements are generated using the balances from the adjusted trial balance."},
-{q:"Closing entries are made:",options:["Before journalizing transactions","After financial statements are prepared, to zero out nominal accounts","Before the unadjusted trial balance","Only for asset accounts"],correct:1,exp:"Closing entries follow financial statements and zero out temporary (nominal) accounts."},
-{q:"The post-closing trial balance is prepared:",options:["Before adjusting entries","After closing entries, to confirm only real accounts remain with balances","Before journalizing","Immediately after identifying transactions"],correct:1,exp:"The post-closing trial balance verifies that only permanent accounts have balances after closing."},
-{q:"What is the final, optional step in the accounting cycle?",options:["Reversing entries","Journalizing","Posting","Identifying transactions"],correct:0,exp:"Reversing entries are the last step, typically done at the start of the next period to simplify certain entries."},
-{q:"Source documents are important primarily because they:",options:["Are required for marketing purposes only","Prove a transaction occurred and serve as evidence of its details","Replace the need for a general ledger","Are only used by auditors"],correct:1,exp:"Source documents prove that a transaction occurred and provide evidence of its details in case of dispute."},
-{q:"Which of the following is an example of a source document?",options:["Chart of accounts","Sales invoice","Adjusted trial balance","Post-closing trial balance"],correct:1,exp:"A sales invoice is a common original source document evidencing a sale."},
-{q:"A Service Invoice was formerly known as a(n):",options:["Debit Memo","Official Receipt (OR)","Credit Memo","Promissory Note"],correct:1,exp:"The Service Invoice is the document formerly known as the Official Receipt (OR) in the Philippines."},
-{q:"A Debit Memo is generally used to state an amount that will be:",options:["Reduced from a previously issued invoice","Added to a previously issued invoice (e.g., undercharge or late payment interest)","Paid in full immediately","Written off as bad debt"],correct:1,exp:"A debit memo states an amount to be added to an invoice already issued, such as an undercharge or late-payment interest."},
-{q:"A Credit Memo is generally used to state an amount that will be:",options:["Added to an invoice","Reduced from a previously issued invoice (e.g., overcharge or returned items)","Charged as new interest","Recorded only in the general journal"],correct:1,exp:"A credit memo reduces an amount previously invoiced, often due to overcharging or returned goods."},
-{q:"A Bank Statement is prepared by:",options:["The customer","The bank, showing transactions on the customer's account","The supplier","The government"],correct:1,exp:"Banks prepare bank statements to inform customers of transactions in their accounts."},
-{q:"A Petty Cash Voucher is best described as:",options:["A larger version of the payment voucher used for major purchases","A smaller version of the payment voucher used for payments from the petty cash fund","A source document exclusive to banks","A type of promissory note"],correct:1,exp:"The Petty Cash Voucher is a smaller version of the payment voucher, used for petty cash fund disbursements."},
-];
-
-const MATCH_SETS = [
-{
-  title:"Match each of the Five Major Accounts to its correct definition.",
-  pairs:[
-    {term:"Assets", def:"A present economic resource controlled by the entity as a result of past events"},
-    {term:"Liabilities", def:"A present obligation of the entity to transfer an economic resource as a result of past events"},
-    {term:"Equity", def:"Assets minus liabilities"},
-    {term:"Income", def:"Increases in economic benefits other than those from investments by owners"},
-    {term:"Expenses", def:"Decreases in economic benefits other than those relating to distributions to owners"},
-  ],
-  exp:"These are the five major elements of the financial statements as defined under the Conceptual Framework."
-},
-{
-  title:"Match each book/record concept to its correct description.",
-  pairs:[
-    {term:"Journal", def:"The book of original entries where transactions are first recorded"},
-    {term:"Ledger", def:"The book of final entries used to classify effects of transactions on accounts"},
-    {term:"General Journal", def:"Records transactions that cannot be recorded in special journals"},
-    {term:"Special Journal", def:"Records transactions of similar nature, such as sales or cash receipts"},
-    {term:"Chart of Accounts", def:"A list of all the accounts used by a business"},
-  ],
-  exp:"Journals record transactions first; ledgers classify and accumulate them; the chart of accounts lists every account used."
-},
-{
-  title:"Match each special type of account to its correct description.",
-  pairs:[
-    {term:"Contra account", def:"Presented in the financial statements as a deduction to its related account"},
-    {term:"Adjunct account", def:"Presented in the financial statements as an addition to its related account"},
-    {term:"Suspense account", def:"Used temporarily when the appropriate ledger account could not be determined"},
-    {term:"Real/Permanent account", def:"Has a running balance that continually accumulates across periods"},
-    {term:"Nominal/Temporary account", def:"Zeroes out at the end of each accounting period"},
-  ],
-  exp:"These special account types clarify how certain balances are presented or handled in the books."
-},
-{
-  title:"Match each account type to its normal balance.",
-  pairs:[
-    {term:"Asset", def:"Debit"},
-    {term:"Liability", def:"Credit"},
-    {term:"Equity", def:"Credit"},
-    {term:"Income", def:"Credit"},
-    {term:"Expense", def:"Debit"},
-  ],
-  exp:"Assets and Expenses normally carry debit balances; Liabilities, Equity, and Income normally carry credit balances."
-},
-{
-  title:"Match each accounting cycle step to its correct order description.",
-  pairs:[
-    {term:"Step 1", def:"Identifying and analyzing transactions"},
-    {term:"Step 3", def:"Posting to the general ledger"},
-    {term:"Step 6", def:"Making adjusting journal entries"},
-    {term:"Step 9", def:"Making closing entries"},
-    {term:"Step 11", def:"Reversing entries"},
-  ],
-  exp:"The full 11-step cycle: (1) analyze, (2) journalize, (3) post, (4) unadjusted TB, (5) worksheet, (6) adjusting entries, (7) adjusted TB, (8) financial statements, (9) closing entries, (10) post-closing TB, (11) reversing entries."
-},
-{
-  title:"Match each source document to its correct purpose.",
-  pairs:[
-    {term:"Invoice", def:"States the amount that the buyer owes the seller"},
-    {term:"Receipt", def:"Acknowledges money received, whether cash or cheque"},
-    {term:"Credit Memo", def:"States the amount to be reduced from a previously issued invoice"},
-    {term:"Debit Memo", def:"States the amount to be added to a previously issued invoice"},
-    {term:"Promissory Note", def:"A written promise to pay a specified amount to a party by a certain date"},
-  ],
-  exp:"Source documents are the original evidence of business transactions and their details."
-},
+const mcq = [
+["According to ASC, accounting is defined as a:",["Legal activity","Service activity","Manufacturing activity","Government activity"],1],
+["The function of accounting per ASC is to provide information that is primarily:",["Qualitative","Financial in nature","Political","Statistical only"],1],
+["Which of the following is NOT one of the three important activities in accounting?",["Identifying","Measuring","Communicating","Auditing"],3],
+["\"Identifying\" in accounting refers to determining whether an event is:",["Profitable","Accountable and recognized","Taxable","Auditable"],1],
+["Measuring assigns numbers normally in:",["Physical units","Monetary terms","Percentages","Ratios"],1],
+["Luca Pacioli was a mathematician and:",["Franciscan friar","Dominican monk","Jesuit priest","Benedictine abbot"],0],
+["Pacioli's 27-page treatise on bookkeeping is titled:",["Summa Theologica","De Computis et Scripturis","Principia Mathematica","Wealth of Nations"],1],
+["Pacioli's system tracked business transactions of merchants during the:",["Italian Renaissance","Industrial Revolution","Middle Ages","Enlightenment"],0],
+["Accounting as an information and measurement system aims to meet an organization's need for accounting information as:",["Cheaply as possible","Efficiently as possible","Slowly as possible","Loosely as possible"],1],
+["The overall objective of accounting is to provide information useful to statement users in making:",["Political decisions","Economic decisions","Legal decisions","Personal decisions"],1],
+["General purpose accounting information meets the common needs of:",["Most statement users","Only tax authorities","Only management","Only auditors"],0],
+["Special purpose accounting information is provided by types such as:",["Financial accounting only","Managerial and tax basis accounting","Government accounting only","Auditing only"],1],
+["Primary users of financial information include lenders, other creditors, and:",["Employees","Existing and potential investors","Customers","The public"],1],
+["Which is classified under \"other users\" of financial information?",["Existing investors","Potential investors","Lenders","Government and their agencies"],3],
+["Internal users have direct access to:",["Publicly available reports only","Internal financial data and management reports","Competitor data","Court records"],1],
+["External users rely on:",["Internal memos","Publicly available general-purpose financial statements","Employee records","Board minutes only"],1],
+["Bookkeeping records financial transactions of an entity:",["Once a year","On a regular basis","Only during audits","Only at liquidation"],1],
+["Managerial accounting information may be tailored to assist in:",["Specific managerial decisions","Tax filing only","Investor relations only","Public relations"],0],
+["Under the going concern assumption, an entity is assumed to operate:",["For a fixed 5-year term","For an indefinite period of time","Only until bankruptcy","Only for one reporting period"],1],
+["The separate entity concept treats the business as distinct from:",["Its competitors","Its owners","Its creditors","The government"],1],
+["Under the stable monetary unit concept, changes in purchasing power are:",["Adjusted quarterly","Ignored","Always restated","Reported separately"],1],
+["Which concept requires the life of the business to be divided into reporting periods?",["Materiality","Time period","Consistency","Prudence"],1],
+["The cost-benefit constraint states that the cost of providing information should not exceed:",["Net income","The benefits derived from it","Total assets","Tax savings"],1],
+["Under accrual accounting, transaction effects are recognized:",["Only when cash is received","When they occur, regardless of cash flow timing","Only when cash is paid","At year-end only"],1],
+["Historical cost values an asset based on its:",["Fair value","Replacement cost","Acquisition cost","Net realizable value"],2],
+["The concept of articulation means the components of financial statements are:",["Prepared independently","Interrelated","Optional","Confidential"],1],
+["Full disclosure requires enough detail to be useful, while keeping information:",["Understandable through condensation","Hidden from competitors","As long as possible","Free of notes"],0],
+["Consistency requires accounting policies to be applied:",["Differently each year","Consistently from period to period","Only during audits","As management prefers annually"],1],
+["The matching principle recognizes costs as expenses when:",["Cash is paid","The related revenue is recognized","The asset is purchased","The fiscal year ends"],1],
+["Residual equity theory applies when there are:",["No shareholders","Two classes of shares — ordinary and preferred","Only bondholders","Only government shares"],1],
+["Fund theory's accounting objective centers on:",["Maximizing profit","Custody and administration of funds","Tax minimization","Employee welfare"],1],
+["Realization is the process of converting:",["Cash into non-cash assets","Non-cash assets into cash or claims for cash","Liabilities into equity","Equity into liabilities"],1],
+["Prudence requires that liabilities or expenses are not:",["Overstated","Understated","Recorded","Disclosed"],1],
+["Which branch of accounting focuses on materials, labor, and overhead costs of production?",["Tax accounting","Cost accounting","Financial accounting","Government accounting"],1],
+["Auditing involves expressing an opinion after evaluating correspondence between assertions and:",["Company policy","Established criteria","Competitor benchmarks","Personal judgment"],1],
+["Government accounting emphasizes custody of public funds and:",["Shareholder dividends","Responsibility/accountability of those entrusted with funds","Private investment returns","Foreign exchange rates"],1],
+["Fundamental qualitative characteristics relate to the content or substance of information, namely relevance and:",["Comparability","Faithful representation","Timeliness","Verifiability"],1],
+["Enhancing qualitative characteristics relate to the presentation or:",["Legal status","Form of information","Ownership of information","Cost of information"],1],
+["Predictive value allows information to be used in:",["Confirming past events only","Making predictions","Filing taxes","Auditing only"],1],
+["Materiality is described as an entity-specific aspect of:",["Comparability","Relevance","Verifiability","Timeliness"],1],
+["Under the IASB's revised definition, \"obscuring\" information includes using vague or unclear:",["Auditors","Language","Currencies","Signatures"],1],
+["Faithful representation includes completeness, neutrality, and:",["Timeliness","Free from error","Comparability","Verifiability"],1],
+["Completeness requires financial statements to be accompanied by:",["A press release","Notes to Financial Statements","A marketing brochure","A tax return"],1],
+["Comparability includes intra/inter-comparability and:",["Neutrality","Consistency","Prudence","Materiality"],1],
+["Verifiability can be direct or:",["Neutral","Indirect","Predictive","Confirmatory"],1],
+["Understandability assumes users have reasonable knowledge of business activities and a willingness to:",["Hire an auditor","Analyze information diligently","Ignore footnotes","Rely solely on management"],1],
+["A complete set of financial statements includes the statement of cash flows and the statement of:",["Tax compliance","Changes in equity","Board resolutions","Employee benefits"],1],
+["Financial statements help assess future cash flows and management's:",["Marketing strategy","Stewardship of economic resources","Hiring decisions","Tax planning"],1],
+["RA 9298 is also known as the:",["Philippine Accountancy Act of 2004","Corporation Code of the Philippines","National Internal Revenue Code","Cooperative Code of the Philippines"],0],
+["RA 10912 governs the:",["CPA licensure exam content","Continuing Professional Development (CPD) program","Corporate registration process","Government audit procedures"],1]
 ];
 
 /* ---------------------------------------------------------
-   BUILD SLIDE LIST (flatten mcq + match sets, then shuffle order)
+   DATA — 50 Matching Items (Items 51-100), 6 folios
+   Each set: title, subtitle, [term, definition] pairs
 --------------------------------------------------------- */
-function shuffle(arr){
-  const a = arr.slice();
-  for(let i=a.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [a[i],a[j]] = [a[j],a[i]];
-  }
-  return a;
+const matchSets = [
+{
+  title:"Folio A — Accounting Concepts",
+  sub:"Match each concept to its description",
+  pairs:[
+    ["Double-entry system","Each accountable event is recorded in two parts — debit and credit"],
+    ["Going concern","The entity is assumed to carry on operations for an indefinite period"],
+    ["Separate entity","The entity is treated separately from its owners"],
+    ["Stable monetary unit","Amounts are stated in a common unit of measure; changes in purchasing power are ignored"],
+    ["Time period","The life of the business is divided into a series of reporting periods"],
+    ["Materiality concept","Information is material if its omission or misstatement could influence decisions"],
+    ["Cost-benefit","The cost of processing/communicating information should not exceed its benefits"],
+    ["Accrual basis","Effects of transactions are recognized when they occur, not when cash changes hands"],
+    ["Historical cost","The value of an asset is determined on the basis of acquisition cost"],
+    ["Matching principle","Costs are recognized as expenses when the related revenue is recognized"]
+  ]
+},
+{
+  title:"Folio B — Qualitative Characteristics",
+  sub:"Match each characteristic to its description",
+  pairs:[
+    ["Relevance","Information that can affect or influence the decisions of users"],
+    ["Faithful representation","A true, correct, and complete depiction of what information purports to represent"],
+    ["Predictive value","Information that can be used in making predictions"],
+    ["Confirmatory value","Information that can be used in confirming past predictions"],
+    ["Completeness","All information necessary for users to understand the phenomenon is provided"],
+    ["Neutrality","Information is selected or presented without bias"],
+    ["Free from error","No errors in the description and in the process of selecting/applying information"],
+    ["Comparability","Helps users identify similarities and differences between sets of information"],
+    ["Verifiability","Different users could reach consensus on what the information represents"],
+    ["Timeliness","Information is available to users in time to influence their decisions"]
+  ]
+},
+{
+  title:"Folio C — Branches of Accounting",
+  sub:"Match each branch to its focus",
+  pairs:[
+    ["Financial accounting","Focuses on general purpose financial statements"],
+    ["Management accounting","Focuses on special purpose reports for an entity's management"],
+    ["Cost accounting","Systematic recording and analysis of costs of materials, labor, and overhead"],
+    ["Auditing","Evaluates correspondence of assertions with established criteria and expresses an opinion"],
+    ["Tax accounting","Preparation of tax returns and rendering of tax advice"],
+    ["Government accounting","Places emphasis on custody of public funds and accountability"]
+  ]
+},
+{
+  title:"Folio D — Regulatory Bodies & Functions",
+  sub:"Match each agency to its primary function",
+  pairs:[
+    ["Board of Accountancy (BOA)","Prepares and grades the Philippine CPA licensure exam"],
+    ["Professional Regulation Commission (PRC)","Administers, implements, and enforces regulatory policies for professions"],
+    ["Commission on Audit (COA)","The Philippines' Supreme Audit Institution"],
+    ["Securities and Exchange Commission (SEC)","Supervises the corporate sector and capital market, protects investors"],
+    ["Bureau of Internal Revenue (BIR)","Has the primary objective of raising revenues for the government"],
+    ["Bangko Sentral ng Pilipinas (BSP)","Maintains price stability and supervises bank operations"],
+    ["Insurance Commission","Regulates entities engaged in insurance, pre-need, and HMO activities"],
+    ["FSRSC","Sets accounting and sustainability reporting standards in the Philippines"],
+    ["IASB","International body that publishes IFRS"],
+    ["IFAC","Serves as the global \"voice\" for the accountancy profession"]
+  ]
+},
+{
+  title:"Folio E — Sectors of Practice & Organizations",
+  sub:"Match each sector/organization to its description",
+  pairs:[
+    ["Practice of Public Accountancy","Rendering audit or accounting-related services to more than one client for a fee"],
+    ["Practice in Commerce and Industry","Private sector position requiring professional accounting knowledge; holder must be a CPA"],
+    ["Practice in Government","Government position where civil service eligibility as a CPA is a prerequisite"],
+    ["Practice in Education/Academe","Employment in teaching accounting, auditing, and related subjects"],
+    ["ACPAPP","Association of Certified Public Accountants in Public Practice"],
+    ["ACPACI","Association of Certified Public Accountants in Commerce and Industry"],
+    ["GACPA","Government Association of Certified Public Accountants"],
+    ["NaCPAE","National Association of Certified Public Accountants in Education"]
+  ]
+},
+{
+  title:"Folio F — History & Standard-Setters",
+  sub:"Match each name to its historical role",
+  pairs:[
+    ["Luca Pacioli","Father of Modern Accounting; codified the double-entry bookkeeping system"],
+    ["AAA (American Accounting Association)","Defined accounting as identifying, measuring, and communicating economic information"],
+    ["AICPA","Defined accounting as the art of recording, classifying, and summarizing transactions"],
+    ["FASB","Established in 1973 to develop and improve U.S. GAAP"],
+    ["IASC","Predecessor of the IASB, created in 1973"],
+    ["ISSB","Develops global sustainability disclosure standards; announced at COP26"]
+  ]
 }
-
-let slides = [];
-
-function buildSlides(){
-  slides = [];
-  // MCQ slides, each 1 item, options shuffled
-  MCQ.forEach((mcq, idx) => {
-    const optIdx = shuffle(mcq.options.map((o,i)=>i));
-    const newOptions = optIdx.map(i=>mcq.options[i]);
-    const newCorrect = optIdx.indexOf(mcq.correct);
-    slides.push({
-      type:'mcq',
-      question: mcq.q,
-      options: newOptions,
-      correct: newCorrect,
-      exp: mcq.exp,
-      answered:false,
-      selected:null,
-      itemCount:1
-    });
-  });
-  // Match slides, each 5 items (pairs), pairs order + definitions shuffled
-  MATCH_SETS.forEach(set => {
-    const pairOrder = shuffle(set.pairs.map((p,i)=>i));
-    const terms = pairOrder.map(i=>set.pairs[i]);
-    const defsShuffled = shuffle(terms.map(t=>t.def));
-    slides.push({
-      type:'match',
-      title: set.title,
-      terms: terms.map(t=>t.term),
-      correctDefs: terms.map(t=>t.def),
-      defsShuffled: defsShuffled,
-      selected: new Array(terms.length).fill(null),
-      exp: set.exp,
-      answered:false,
-      itemCount: terms.length
-    });
-  });
-  slides = shuffle(slides);
-}
-
-buildSlides();
-
-let currentSlide = 0;
-let showExp = false;
+];
 
 /* ---------------------------------------------------------
-   SCORING
+   STATE
 --------------------------------------------------------- */
-function computeStats(){
-  let correct=0, wrong=0, answered=0, total=0;
-  slides.forEach(s=>{
-    total += s.itemCount;
-    if(s.type==='mcq'){
-      if(s.answered){
-        answered += 1;
-        if(s.selected === s.correct) correct += 1; else wrong += 1;
-      }
-    } else {
-      if(s.answered){
-        s.selected.forEach((sel, i)=>{
-          answered += 1;
-          if(sel === s.correctDefs[i]) correct += 1; else wrong += 1;
-        });
-      }
-    }
-  });
-  return {correct, wrong, answered, total};
-}
+let mcqIndex = 0;
+let mcqAnswers = new Array(50).fill(null); // selected option index or null
+let matchSetIndex = 0;
+let matchAnswers = matchSets.map(s => new Array(s.pairs.length).fill(null));
+let matchChecked = matchSets.map(() => false);
+let matchShuffles = matchSets.map(s => {
+  let idx = s.pairs.map((_,i)=>i);
+  for(let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+  return idx;
+});
 
-function updateHeader(){
-  const st = computeStats();
-  document.getElementById('statCorrect').textContent = st.correct;
-  document.getElementById('statWrong').textContent = st.wrong;
-  document.getElementById('statAnswered').textContent = st.answered + '/' + st.total;
-  const pct = st.total ? Math.round((st.answered/st.total)*100) : 0;
-  document.getElementById('progressFill').style.width = pct + '%';
+function letterFor(i){ return String.fromCharCode(65+i); }
+
+/* ---------------------------------------------------------
+   TAB / PANE SWITCHING
+--------------------------------------------------------- */
+function showPane(name){
+  ["intro","mcq","match","results"].forEach(p=>{
+    document.getElementById("pane-"+p).style.display = (p===name)?"block":"none";
+    const tabEl = document.getElementById("tab-"+p);
+    if(tabEl) tabEl.classList.toggle("active", p===name);
+  });
+  if(name==="mcq") renderMcq();
+  if(name==="match") renderMatch();
+  if(name==="results") renderResults();
 }
 
 /* ---------------------------------------------------------
-   RENDER
+   PART I — MCQ LOGIC
 --------------------------------------------------------- */
-function render(){
-  showExp = false;
-  const slide = slides[currentSlide];
-  const card = document.getElementById('cardArea');
-  card.innerHTML = '';
+function renderMcq(){
+  const [q, opts, ans] = mcq[mcqIndex];
+  document.getElementById("mcq-eyebrow").textContent = "Part I · Multiple Choice — Item " + (mcqIndex+1) + " of 50";
+  document.getElementById("mcq-question").textContent = (mcqIndex+1) + ". " + q;
+  document.getElementById("mcq-progress").textContent = "Item " + (mcqIndex+1) + " / 50";
 
-  const meta = document.createElement('div');
-  meta.className = 'qmeta';
-  meta.innerHTML = `<span>${slide.type === 'mcq' ? 'Multiple Choice' : 'Matching Type'}</span><span class="pill">Slide ${currentSlide+1} / ${slides.length}</span>`;
-  card.appendChild(meta);
+  const optWrap = document.getElementById("mcq-options");
+  optWrap.innerHTML = "";
+  const selected = mcqAnswers[mcqIndex];
 
-  if(slide.type === 'mcq'){
-    renderMCQ(card, slide);
-  } else {
-    renderMatch(card, slide);
-  }
-
-  updateHeader();
-  updateNav();
-}
-
-function renderMCQ(card, slide){
-  const qEl = document.createElement('div');
-  qEl.className = 'question-text';
-  qEl.textContent = slide.question;
-  card.appendChild(qEl);
-
-  const optsWrap = document.createElement('div');
-  optsWrap.className = 'options';
-  const letters = ['A','B','C','D'];
-
-  slide.options.forEach((opt, i) => {
-    const row = document.createElement('div');
-    row.className = 'opt';
-    row.innerHTML = `<span class="letter">${letters[i]}.</span><span>${opt}</span>`;
-    if(slide.answered){
-      row.classList.add('disabled');
-      if(i === slide.correct) row.classList.add('correct');
-      else if(i === slide.selected) row.classList.add('incorrect');
-      else row.classList.add('dim');
-    } else {
-      row.addEventListener('click', () => {
-        slide.answered = true;
-        slide.selected = i;
-        render();
-      });
+  opts.forEach((text, i)=>{
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="letter">'+letterFor(i)+'</span><span>'+text+'</span>';
+    if(selected !== null){
+      btn.classList.add("locked");
+      if(i===ans) btn.classList.add("correct");
+      else if(i===selected && selected!==ans) btn.classList.add("wrong");
     }
-    optsWrap.appendChild(row);
-  });
-  card.appendChild(optsWrap);
-
-  if(slide.answered){
-    const banner = document.createElement('div');
-    const isCorrect = slide.selected === slide.correct;
-    banner.className = 'result-banner ' + (isCorrect ? 'correct' : 'incorrect');
-    banner.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect — the correct answer is highlighted above.';
-    card.appendChild(banner);
-
-    appendExplanation(card, slide.exp);
-  }
-}
-
-function renderMatch(card, slide){
-  const titleEl = document.createElement('div');
-  titleEl.className = 'match-title';
-  titleEl.textContent = slide.title;
-  card.appendChild(titleEl);
-
-  const listWrap = document.createElement('div');
-  listWrap.className = 'match-list';
-
-  slide.terms.forEach((term, i) => {
-    const row = document.createElement('div');
-    row.className = 'match-row';
-
-    const termEl = document.createElement('div');
-    termEl.className = 'match-term';
-    termEl.textContent = term;
-    row.appendChild(termEl);
-
-    const select = document.createElement('select');
-    select.className = 'match-select';
-    select.disabled = slide.answered;
-
-    const blankOpt = document.createElement('option');
-    blankOpt.value = '';
-    blankOpt.textContent = '— choose a match —';
-    select.appendChild(blankOpt);
-
-    slide.defsShuffled.forEach(def => {
-      const o = document.createElement('option');
-      o.value = def;
-      o.textContent = def;
-      if(slide.selected[i] === def) o.selected = true;
-      select.appendChild(o);
-    });
-
-    select.addEventListener('change', (e) => {
-      slide.selected[i] = e.target.value || null;
-      updateSubmitState();
-    });
-
-    row.appendChild(select);
-
-    if(slide.answered){
-      const mark = document.createElement('div');
-      mark.className = 'mark';
-      const isCorrect = slide.selected[i] === slide.correctDefs[i];
-      mark.textContent = isCorrect ? '✓' : '✗';
-      row.classList.add(isCorrect ? 'correct' : 'incorrect');
-      row.appendChild(mark);
-    }
-
-    listWrap.appendChild(row);
+    btn.onclick = ()=>{
+      if(mcqAnswers[mcqIndex] !== null) return;
+      mcqAnswers[mcqIndex] = i;
+      renderMcq();
+      updateBalance();
+    };
+    optWrap.appendChild(btn);
   });
 
-  card.appendChild(listWrap);
-
-  if(!slide.answered){
-    const submitBtn = document.createElement('button');
-    submitBtn.className = 'submit-btn';
-    submitBtn.id = 'submitMatchBtn';
-    submitBtn.textContent = 'Check Answers';
-    submitBtn.disabled = slide.selected.some(s => !s);
-    submitBtn.addEventListener('click', () => {
-      slide.answered = true;
-      render();
-    });
-    card.appendChild(submitBtn);
+  const stamp = document.getElementById("mcq-stamp");
+  if(selected === null){
+    stamp.className = "stamp";
+    stamp.textContent = "";
   } else {
-    const correctCount = slide.selected.filter((s,i)=>s===slide.correctDefs[i]).length;
-    const banner = document.createElement('div');
-    const allCorrect = correctCount === slide.terms.length;
-    banner.className = 'result-banner ' + (allCorrect ? 'correct' : 'incorrect');
-    banner.textContent = `${correctCount} of ${slide.terms.length} matches correct.`;
-    card.appendChild(banner);
+    const ok = selected === ans;
+    stamp.className = "stamp show " + (ok?"ok":"no");
+    stamp.textContent = ok ? "Correct" : "Incorrect";
+  }
 
-    appendExplanation(card, slide.exp);
+  document.getElementById("mcq-prev").disabled = mcqIndex===0;
+  const nextBtn = document.getElementById("mcq-next");
+  nextBtn.textContent = mcqIndex===49 ? "Finish Part I →" : "Next →";
+}
+
+function mcqNav(dir){
+  if(dir===1 && mcqIndex===49){
+    updateBalance();
+    showPane("match");
+    return;
+  }
+  mcqIndex = Math.max(0, Math.min(49, mcqIndex+dir));
+  renderMcq();
+}
+
+/* ---------------------------------------------------------
+   PART II — MATCHING LOGIC
+--------------------------------------------------------- */
+function renderMatch(){
+  const set = matchSets[matchSetIndex];
+  const shuffle = matchShuffles[matchSetIndex];
+  const checked = matchChecked[matchSetIndex];
+
+  document.getElementById("match-title").textContent = set.title;
+  document.getElementById("match-sub").textContent = "Part II · Matching Type — " + set.sub;
+  document.getElementById("match-progress").textContent = "Folio " + (matchSetIndex+1) + " / " + matchSets.length;
+
+  // Definitions box (lettered, shuffled order)
+  const defsBox = document.getElementById("match-defs");
+  let defsHtml = '<div class="eyebrow">Definitions</div>';
+  shuffle.forEach((origIdx, letterPos)=>{
+    defsHtml += '<div><b>'+letterFor(letterPos)+'.</b> ' + set.pairs[origIdx][1] + '</div>';
+  });
+  defsBox.innerHTML = defsHtml;
+
+  // Rows
+  const rows = document.getElementById("match-rows");
+  rows.innerHTML = "";
+  set.pairs.forEach((pair, i)=>{
+    const tr = document.createElement("tr");
+    const tdTerm = document.createElement("td");
+    tdTerm.className = "term";
+    tdTerm.textContent = pair[0];
+    const tdSel = document.createElement("td");
+    const sel = document.createElement("select");
+    sel.id = "sel-"+matchSetIndex+"-"+i;
+    sel.disabled = checked;
+
+    const blank = document.createElement("option");
+    blank.value = "";
+    blank.textContent = "— choose a letter —";
+    sel.appendChild(blank);
+
+    shuffle.forEach((origIdx, letterPos)=>{
+      const o = document.createElement("option");
+      o.value = origIdx;
+      o.textContent = letterFor(letterPos) + " — " + set.pairs[origIdx][1].slice(0,44) + (set.pairs[origIdx][1].length>44?"…":"");
+      sel.appendChild(o);
+    });
+
+    if(matchAnswers[matchSetIndex][i] !== null){
+      sel.value = matchAnswers[matchSetIndex][i];
+    }
+    if(checked){
+      const correct = matchAnswers[matchSetIndex][i] !== null && parseInt(matchAnswers[matchSetIndex][i]) === i;
+      sel.classList.add(correct ? "correct" : "wrong");
+    }
+    sel.onchange = ()=>{
+      matchAnswers[matchSetIndex][i] = sel.value === "" ? null : parseInt(sel.value);
+    };
+
+    tdSel.appendChild(sel);
+    tr.appendChild(tdTerm);
+    tr.appendChild(tdSel);
+    rows.appendChild(tr);
+  });
+
+  document.getElementById("match-prev").disabled = matchSetIndex===0;
+  document.getElementById("match-check").style.display = checked ? "none" : "inline-block";
+  document.getElementById("match-next").style.display = checked ? "inline-block" : "none";
+  document.getElementById("match-next").textContent = matchSetIndex === matchSets.length-1 ? "See Results →" : "Next Folio →";
+}
+
+function checkSet(){
+  matchChecked[matchSetIndex] = true;
+  renderMatch();
+  updateBalance();
+  document.getElementById("tab-results").disabled = !allDone();
+}
+
+function matchNav(dir){
+  if(dir===1 && matchSetIndex === matchSets.length-1){
+    showPane("results");
+    return;
+  }
+  matchSetIndex = Math.max(0, Math.min(matchSets.length-1, matchSetIndex+dir));
+  renderMatch();
+}
+
+/* ---------------------------------------------------------
+   SCORING / BALANCE BAR
+--------------------------------------------------------- */
+function mcqScore(){
+  let correct=0, answered=0;
+  mcqAnswers.forEach((a,i)=>{ if(a!==null){ answered++; if(a===mcq[i][2]) correct++; } });
+  return {correct, answered, total:50};
+}
+function matchScore(){
+  let correct=0, answered=0, total=0;
+  matchSets.forEach((set,si)=>{
+    set.pairs.forEach((pair,i)=>{
+      total++;
+      const a = matchAnswers[si][i];
+      if(matchChecked[si] && a!==null){
+        answered++;
+        if(a===i) correct++;
+      }
+    });
+  });
+  return {correct, answered, total};
+}
+function allDone(){
+  const m = mcqScore();
+  const done = matchChecked.every(c=>c);
+  return m.answered===50 && done;
+}
+function updateBalance(){
+  const m = mcqScore();
+  const k = matchScore();
+  document.getElementById("bar-correct").textContent = m.correct + k.correct;
+  document.getElementById("bar-wrong").textContent = (m.answered - m.correct) + (k.answered - k.correct);
+  document.getElementById("bar-answered").textContent = (m.answered + k.answered) + " / 100";
+  document.getElementById("tab-results").disabled = !allDone();
+}
+/* ---------------------------------------------------------
+   RESULTS
+--------------------------------------------------------- */
+function renderResults(){
+  const m = mcqScore();
+  const k = matchScore();
+  document.getElementById("res-mcq").textContent = m.correct + "/50";
+  document.getElementById("res-match").textContent = k.correct + "/50";
+  document.getElementById("res-total").textContent = (m.correct+k.correct) + "/100";
+
+  let missed = [];
+  mcqAnswers.forEach((a,i)=>{
+    if(a===null || a!==mcq[i][2]) missed.push(i+1);
+  });
+  let itemCounter = 50;
+  matchSets.forEach((set,si)=>{
+    set.pairs.forEach((pair,i)=>{
+      itemCounter++;
+      const a = matchAnswers[si][i];
+      if(!matchChecked[si] || a===null || a!==i) missed.push(itemCounter);
+    });
+  });
+
+  const box = document.getElementById("res-missed");
+  if(missed.length===0){
+    box.innerHTML = '<span class="none">Perfect balance — all 100 items reconciled. No re-study needed!</span>';
+  } else {
+    box.textContent = missed.join(", ");
   }
 }
 
-function updateSubmitState(){
-  const slide = slides[currentSlide];
-  const btn = document.getElementById('submitMatchBtn');
-  if(btn) btn.disabled = slide.selected.some(s => !s);
-}
-
-function appendExplanation(card, expText){
-  const toggle = document.createElement('button');
-  toggle.className = 'exp-toggle';
-  toggle.textContent = 'Add Explanation';
-  const expEl = document.createElement('div');
-  expEl.className = 'explanation';
-  expEl.textContent = expText;
-
-  toggle.addEventListener('click', () => {
-    showExp = !showExp;
-    expEl.classList.toggle('show', showExp);
-    toggle.textContent = showExp ? 'Hide Explanation' : 'Add Explanation';
-  });
-
-  card.appendChild(toggle);
-  card.appendChild(expEl);
-}
-
-function updateNav(){
-  document.getElementById('prevBtn').disabled = currentSlide === 0;
-  document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
-  document.getElementById('slideLabel').textContent = `Slide ${currentSlide+1} / ${slides.length}`;
-}
-
-document.getElementById('prevBtn').addEventListener('click', () => {
-  if(currentSlide > 0){ currentSlide--; render(); }
-});
-document.getElementById('nextBtn').addEventListener('click', () => {
-  if(currentSlide < slides.length-1){ currentSlide++; render(); }
-});
-document.getElementById('restartBtn').addEventListener('click', () => {
-  buildSlides();
-  currentSlide = 0;
-  render();
-});
-
-render();
+/* init */
+renderMcq();
+updateBalance();
 </script>
 </body>
 </html>
